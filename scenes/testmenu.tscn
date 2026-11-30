@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://0bui6aubcom2"]
+
+[ext_resource type="Texture2D" uid="uid://dc0jfoyijcjd0" path="res://resources/mainscreen.png" id="1_mkwn5"]
+[ext_resource type="PackedScene" uid="uid://c7k3t727kioai" path="res://scenes/world.tscn" id="2_fwbvv"]
+
+[node name="Control" type="Control" unique_id=1320560961]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -360.0
+offset_right = 600.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=609514045]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=639826998]
+layout_mode = 2
+texture = ExtResource("1_mkwn5")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1759227107]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.120000005
+anchor_top = 0.109000005
+anchor_right = 0.64100003
+anchor_bottom = 0.88400006
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer2" unique_id=1517885298]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer2/SubViewportContainer" unique_id=1837718283]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(620, 560)
+render_target_update_mode = 4
+
+[node name="World" parent="MarginContainer2/SubViewportContainer/SubViewport" unique_id=1500090895 instance=ExtResource("2_fwbvv")]

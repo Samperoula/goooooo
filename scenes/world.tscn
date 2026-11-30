@@ -1,16 +1,56 @@
 [gd_scene format=3 uid="uid://c7k3t727kioai"]
 
 [ext_resource type="PackedScene" uid="uid://esuntpd6apyk" path="res://scenes/player.tscn" id="1_nnsk1"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_odqnm"]
-distance = -18.0
+[ext_resource type="Texture2D" uid="uid://br4ijnoxhxr7l" path="res://resources/tilefloor.png" id="2_rwgxs"]
 
 [node name="World" type="Node2D" unique_id=1500090895]
 
+[node name="base" type="TextureRect" parent="." unique_id=1897751471]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_rwgxs")
+
+[node name="botrigh" type="TextureRect" parent="." unique_id=1114657951]
+offset_right = 400.0
+offset_bottom = 240.0
+texture = ExtResource("2_rwgxs")
+
+[node name="botleft" type="TextureRect" parent="." unique_id=807769189]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_bottom = 240.0
+grow_horizontal = 0
+texture = ExtResource("2_rwgxs")
+flip_h = true
+
+[node name="toprigh" type="TextureRect" parent="." unique_id=1568819223]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -240.0
+offset_right = 400.0
+grow_vertical = 0
+texture = ExtResource("2_rwgxs")
+flip_v = true
+
+[node name="topleft" type="TextureRect" parent="." unique_id=722087286]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -240.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_rwgxs")
+flip_h = true
+flip_v = true
+
 [node name="player" parent="." unique_id=2031985943 instance=ExtResource("1_nnsk1")]
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1958646476]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=135382654]
-position = Vector2(73, 96)
-shape = SubResource("WorldBoundaryShape2D_odqnm")

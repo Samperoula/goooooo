@@ -7,10 +7,12 @@ var current_dir = "none"
 
 func _ready():
 	$AnimatedSprite2D.play("idle")
-
+	
+"""
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		print("Key: ", event.as_text(), " | Echo: ", event.is_echo())
+"""
 
 var input = Vector2.ZERO
 

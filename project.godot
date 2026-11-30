@@ -11,15 +11,16 @@ config_version=5
 [application]
 
 config/name="goooooo"
-run/main_scene="uid://c7k3t727kioai"
+run/main_scene="uid://0bui6aubcom2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
-window/stretch/scale=4.0
+window/size/viewport_width=1200
+window/size/viewport_height=720
+window/stretch/aspect="ignore"
+window/stretch/scale_mode="integer"
 
 [input]
 
