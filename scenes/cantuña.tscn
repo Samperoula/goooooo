@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d317uwxr4c4re"]
+
+[ext_resource type="Script" uid="uid://c54i0r4gmyuuq" path="res://scripts/cantuña.gd" id="1_1biof"]
+[ext_resource type="Texture2D" uid="uid://dlcu28k0ourow" path="res://resources/cantuña1.png" id="2_1biof"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1biof"]
+atlas = ExtResource("2_1biof")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr17l"]
+atlas = ExtResource("2_1biof")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1b2"]
+atlas = ExtResource("2_1biof")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyrs7"]
+atlas = ExtResource("2_1biof")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rta2"]
+atlas = ExtResource("2_1biof")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8vuu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1biof")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr17l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1b2")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyrs7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rta2")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fulsm"]
+radius = 4.0
+height = 14.0
+
+[node name="cantuña" type="CharacterBody2D" unique_id=2031985943]
+script = ExtResource("1_1biof")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1048306117]
+sprite_frames = SubResource("SpriteFrames_u8vuu")
+animation = &"left"
+frame = 1
+frame_progress = 0.63265103
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=331157772]
+position = Vector2(-0.5, 1)
+scale = Vector2(0.9, 1)
+shape = SubResource("CapsuleShape2D_fulsm")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1555828899]
+limit_left = -400
+limit_top = -240
+limit_right = 400
+limit_bottom = 240
+drag_horizontal_enabled = true
+drag_vertical_enabled = true

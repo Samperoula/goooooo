@@ -124,7 +124,6 @@ scale = Vector2(0.9, 1)
 shape = SubResource("CapsuleShape2D_fulsm")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1555828899]
-zoom = Vector2(3, 3)
 limit_left = -400
 limit_top = -240
 limit_right = 400

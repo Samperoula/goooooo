@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c7k3t727kioai"]
 
-[ext_resource type="PackedScene" uid="uid://esuntpd6apyk" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://br4ijnoxhxr7l" path="res://resources/tilefloor.png" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://d317uwxr4c4re" path="res://scenes/cantuña.tscn" id="3_4wyf3"]
 
 [node name="World" type="Node2D" unique_id=1500090895]
 
@@ -18,6 +18,7 @@ texture = ExtResource("2_rwgxs")
 offset_right = 400.0
 offset_bottom = 240.0
 texture = ExtResource("2_rwgxs")
+metadata/_edit_use_anchors_ = true
 
 [node name="botleft" type="TextureRect" parent="." unique_id=807769189]
 anchors_preset = 1
@@ -28,6 +29,7 @@ offset_bottom = 240.0
 grow_horizontal = 0
 texture = ExtResource("2_rwgxs")
 flip_h = true
+metadata/_edit_use_anchors_ = true
 
 [node name="toprigh" type="TextureRect" parent="." unique_id=1568819223]
 anchors_preset = 2
@@ -38,6 +40,7 @@ offset_right = 400.0
 grow_vertical = 0
 texture = ExtResource("2_rwgxs")
 flip_v = true
+metadata/_edit_use_anchors_ = true
 
 [node name="topleft" type="TextureRect" parent="." unique_id=722087286]
 anchors_preset = 3
@@ -52,5 +55,13 @@ grow_vertical = 0
 texture = ExtResource("2_rwgxs")
 flip_h = true
 flip_v = true
+metadata/_edit_use_anchors_ = true
 
-[node name="player" parent="." unique_id=2031985943 instance=ExtResource("1_nnsk1")]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1863127322]
+offset_left = -488.0
+offset_top = -390.0
+offset_right = 505.0
+offset_bottom = 319.0
+color = Color(0, 0.3137255, 0.3137255, 0.85490197)
+
+[node name="player2" parent="." unique_id=1549311146 instance=ExtResource("3_4wyf3")]
