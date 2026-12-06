@@ -124,9 +124,9 @@ scale = Vector2(0.9, 1)
 shape = SubResource("CapsuleShape2D_fulsm")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1555828899]
-limit_left = -400
-limit_top = -240
-limit_right = 400
-limit_bottom = 240
+limit_left = -4000
+limit_top = -4000
+limit_right = 4000
+limit_bottom = 4000
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
