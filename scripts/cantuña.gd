@@ -4,6 +4,7 @@ const max_speed = 100
 const accel = 1500
 const friction = 4000
 var current_dir = "none"
+var facing_direction := Vector2.DOWN
 
 func _ready():
 	$AnimatedSprite2D.play("idle")
@@ -13,7 +14,7 @@ func _ready():
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		print("Key: ", event.as_text(), " | Echo: ", event.is_echo())
-"""
+"""	
 
 var input = Vector2.ZERO
 
@@ -21,8 +22,8 @@ func _physics_process(delta):
 	player_movement(delta)
 
 func get_input():
-	input.x = int(Input.is_action_pressed("ui_right")) - int(Input.is_action_pressed("ui_left")) 
-	input.y = int(Input.is_action_pressed("ui_down")) - int(Input.is_action_pressed("ui_up"))
+	input.x = int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left")) 
+	input.y = int(Input.is_action_pressed("move_down")) - int(Input.is_action_pressed("move_up"))
 	if input.x == 1:
 		current_dir = "right" 
 		play_anim(1)
@@ -33,11 +34,15 @@ func get_input():
 		play_anim(1) 
 	else:
 		play_anim(0)
+	if input != Vector2.ZERO:
+		facing_direction = input.normalized()
+
+		$Interactor.position = facing_direction * 8.0
 	return input.normalized()
 	
 func player_movement(delta):
 	input = get_input()
-	print(velocity)
+	#print(velocity)
 	if input == Vector2.ZERO:
 		if velocity.length() > (friction * delta):
 			velocity -= velocity.normalized() * (friction * delta)
