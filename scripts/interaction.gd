@@ -41,7 +41,7 @@ func interact(actor: Node) -> void:
 func set_focused(value: bool) -> void:
 	if prompt_label == null:
 		return
-	print("sale la e")
+	#print("sale la e")
 	prompt_label.text = "[E] " + prompt_text
 	prompt_label.visible = value and is_enabled
 
@@ -49,6 +49,6 @@ func set_focused(value: bool) -> void:
 # Permite activar y desactivar el objeto.
 func set_enabled(value: bool) -> void:
 	is_enabled = value
-	print("se quita la e")
+	#print("se quita la e")
 	if not is_enabled:
 		set_focused(false)

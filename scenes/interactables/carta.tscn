@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bccgao0vo516j" path="res://scenes/interactables/carta.gd" id="1_jldye"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_odqnm"]
-radius = 11.0
+radius = 8.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_odqnm"]
 
