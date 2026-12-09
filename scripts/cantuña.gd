@@ -102,10 +102,7 @@ func move_dash(delta: float) -> void:
 
 
 func finish_dash() -> void:
-	velocity = velocity.move_toward(
-			Vector2.ZERO,
-			(friction) 
-		)
+	velocity = velocity.move_toward(Vector2.ZERO,(friction*0.0166666*0.2))
 	dash_time_left = 0.0
 	cooldown_left = dash_cooldown
 	state = State.WALK
