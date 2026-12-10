@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1ndvre73gtpf"
-path="res://.godot/imported/Enemigo arriba.png-f3b1319b60bfd0b464fa68be2c68fd41.ctex"
+uid="uid://bi8h3rowjsvly"
+path="res://.godot/imported/Enemigo arriba.png-2e14b92edfbe4b60322edf6f21927e7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Enemigo/Enemigo arriba.png"
-dest_files=["res://.godot/imported/Enemigo arriba.png-f3b1319b60bfd0b464fa68be2c68fd41.ctex"]
+source_file="res://resources/Export/Enemigo/Enemigo arriba.png"
+dest_files=["res://.godot/imported/Enemigo arriba.png-2e14b92edfbe4b60322edf6f21927e7d.ctex"]
 
 [params]
 

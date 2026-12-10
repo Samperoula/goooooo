@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc4wuoyf61qis"
-path="res://.godot/imported/Enemigo con látigo y cabeza abajo.png-2fd08a74575403b7d52a20958690e651.ctex"
+uid="uid://cbhcdi82ephja"
+path="res://.godot/imported/dialogo.png-ff070bc24c6d3d4a412e4d43841a7d24.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Enemigo con latigo y cabeza/Enemigo con látigo y cabeza abajo.png"
-dest_files=["res://.godot/imported/Enemigo con látigo y cabeza abajo.png-2fd08a74575403b7d52a20958690e651.ctex"]
+source_file="res://resources/Export/dialogo.png"
+dest_files=["res://.godot/imported/dialogo.png-ff070bc24c6d3d4a412e4d43841a7d24.ctex"]
 
 [params]
 

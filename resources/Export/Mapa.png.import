@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qcnvupstgi14"
-path="res://.godot/imported/Enemigo.png-ee13ca0d9417982571db590c82e5e75b.ctex"
+uid="uid://c8rwpc6roweyn"
+path="res://.godot/imported/Mapa.png-a4f369774c1be005cfde71e874633d0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Enemigo/Enemigo.png"
-dest_files=["res://.godot/imported/Enemigo.png-ee13ca0d9417982571db590c82e5e75b.ctex"]
+source_file="res://resources/Export/Mapa.png"
+dest_files=["res://.godot/imported/Mapa.png-a4f369774c1be005cfde71e874633d0e.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctq0yngljawlq"
-path="res://.godot/imported/Enemigo de lado.png-9bfccfae1be3ebdcd9031524348ecd85.ctex"
+uid="uid://vmwc3wudif4t"
+path="res://.godot/imported/dialogtexto.png-35f614e681c5331ffa3d7005e58d9a3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Enemigo/Enemigo de lado.png"
-dest_files=["res://.godot/imported/Enemigo de lado.png-9bfccfae1be3ebdcd9031524348ecd85.ctex"]
+source_file="res://resources/Export/dialogtexto.png"
+dest_files=["res://.godot/imported/dialogtexto.png-35f614e681c5331ffa3d7005e58d9a3f.ctex"]
 
 [params]
 
