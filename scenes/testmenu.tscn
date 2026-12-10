@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0bui6aubcom2"]
 
 [ext_resource type="Script" uid="uid://djrlnjtegpdx5" path="res://scenes/testmenu.gd" id="1_fwbvv"]
-[ext_resource type="PackedScene" uid="uid://c7k3t727kioai" path="res://scenes/world.tscn" id="2_fwbvv"]
+[ext_resource type="PackedScene" uid="uid://cr2p4igv6om6s" path="res://scenes/levels/cuarto_nivel1.tscn" id="2_qrfnf"]
 [ext_resource type="Texture2D" uid="uid://df2p3r3852hs2" path="res://resources/Efecto tv 1.png" id="3_fwbvv"]
 [ext_resource type="Texture2D" uid="uid://c4f1gwu6amix7" path="res://resources/boton_normal.png" id="4_qrfnf"]
 [ext_resource type="Texture2D" uid="uid://hs5dpak1at4" path="res://resources/boton_pressed.png" id="5_67jwg"]
@@ -25,7 +25,7 @@ size_flags_vertical = 4
 script = ExtResource("1_fwbvv")
 tv_button = NodePath("")
 screen_container = NodePath("MarginContainer2/screen_container")
-rpg_world = NodePath("MarginContainer2/screen_container/RPGViewport/rpg_world")
+rpg_world = NodePath("")
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2008248711]
@@ -56,7 +56,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(255, 198)
 render_target_update_mode = 4
 
-[node name="rpg_world" parent="MarginContainer2/screen_container/RPGViewport" unique_id=1500090895 instance=ExtResource("2_fwbvv")]
+[node name="Cuarto_Nivel1" parent="MarginContainer2/screen_container/RPGViewport" unique_id=9897123 instance=ExtResource("2_qrfnf")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=609514045]
 layout_mode = 1
