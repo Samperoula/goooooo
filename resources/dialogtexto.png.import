@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmif02o6c7rii"
-path="res://.godot/imported/cama.png-dd5b95d0e41a26423ec1d965ce8ef413.ctex"
+uid="uid://fcik6odc11jf"
+path="res://.godot/imported/dialogtexto.png-11407350955fd951a669d9c24d792eed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/cama.png"
-dest_files=["res://.godot/imported/cama.png-dd5b95d0e41a26423ec1d965ce8ef413.ctex"]
+source_file="res://resources/dialogtexto.png"
+dest_files=["res://.godot/imported/dialogtexto.png-11407350955fd951a669d9c24d792eed.ctex"]
 
 [params]
 

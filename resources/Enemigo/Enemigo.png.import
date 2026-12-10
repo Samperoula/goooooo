@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6rvuub1mflqr"
-path="res://.godot/imported/escritorio.png-26eb4921a82a793edd4f5adccf2c840e.ctex"
+uid="uid://qcnvupstgi14"
+path="res://.godot/imported/Enemigo.png-ee13ca0d9417982571db590c82e5e75b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/escritorio.png"
-dest_files=["res://.godot/imported/escritorio.png-26eb4921a82a793edd4f5adccf2c840e.ctex"]
+source_file="res://resources/Enemigo/Enemigo.png"
+dest_files=["res://.godot/imported/Enemigo.png-ee13ca0d9417982571db590c82e5e75b.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxq30fphlhqrv"
-path="res://.godot/imported/fraile.png-4a708bafa3e49c2e022ea7c88aaadb92.ctex"
+uid="uid://b1ndvre73gtpf"
+path="res://.godot/imported/Enemigo arriba.png-f3b1319b60bfd0b464fa68be2c68fd41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/fraile.png"
-dest_files=["res://.godot/imported/fraile.png-4a708bafa3e49c2e022ea7c88aaadb92.ctex"]
+source_file="res://resources/Enemigo/Enemigo arriba.png"
+dest_files=["res://.godot/imported/Enemigo arriba.png-f3b1319b60bfd0b464fa68be2c68fd41.ctex"]
 
 [params]
 
