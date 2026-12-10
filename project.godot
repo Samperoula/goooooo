@@ -25,6 +25,10 @@ window/size/viewport_width=400
 window/size/viewport_height=270
 window/stretch/mode="viewport"
 
+[gui]
+
+theme/custom="uid://xs47f6vkwpqa"
+
 [input]
 
 ui_accept={

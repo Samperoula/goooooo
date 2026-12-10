@@ -188,4 +188,4 @@ tile_set = SubResource("TileSet_w6uqo")
 position = Vector2(47, 331)
 
 [node name="cantuña" parent="." unique_id=2031985943 instance=ExtResource("2_4khya")]
-position = Vector2(15, 44)
+position = Vector2(55, 54)

@@ -1,20 +1,114 @@
 [gd_scene format=3 uid="uid://bk177m266w6rk"]
 
+[ext_resource type="PackedScene" uid="uid://dtbqajy6ojr1e" path="res://barra_pixel_hud.tscn" id="1_0mwgc"]
+[ext_resource type="Script" uid="uid://2llyx6hl2fiq" path="res://scenes/ui/hud.gd" id="1_bo48s"]
+[ext_resource type="Texture2D" uid="uid://ck1tv64un0t0t" path="res://resources/item.png" id="2_hqnrr"]
+
 [node name="Hud" type="CanvasLayer" unique_id=2111886759]
+script = ExtResource("1_bo48s")
 
 [node name="Pantalla" type="Control" parent="." unique_id=1238724921]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 46.0
+offset_bottom = 46.0
 
 [node name="Superior" type="VBoxContainer" parent="Pantalla" unique_id=2029745781]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Pantalla/Superior" unique_id=178219017]
+[node name="Estadisticas" type="VBoxContainer" parent="Pantalla/Superior" unique_id=159678700]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Pantalla/Superior/HBoxContainer" unique_id=1042301699]
+[node name="ColumnaVida" type="VBoxContainer" parent="Pantalla/Superior/Estadisticas" unique_id=1042301699]
 layout_mode = 2
+
+[node name="Vida" parent="Pantalla/Superior/Estadisticas/ColumnaVida" unique_id=1384411701 instance=ExtResource("1_0mwgc")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColumnaAlma" type="VBoxContainer" parent="Pantalla/Superior/Estadisticas" unique_id=228149505]
+layout_mode = 2
+
+[node name="Alma" parent="Pantalla/Superior/Estadisticas/ColumnaAlma" unique_id=1071988646 instance=ExtResource("1_0mwgc")]
+unique_name_in_owner = true
+layout_mode = 2
+color_relleno = Color(0.34901962, 0.78039217, 1, 1)
+
+[node name="ColumnaSospecha" type="VBoxContainer" parent="Pantalla/Superior/Estadisticas" unique_id=2103891442]
+layout_mode = 2
+
+[node name="Sospecha" parent="Pantalla/Superior/Estadisticas/ColumnaSospecha" unique_id=2072890603 instance=ExtResource("1_0mwgc")]
+unique_name_in_owner = true
+layout_mode = 2
+color_relleno = Color(1, 0.72156864, 0.3019608, 1)
+
+[node name="Control" type="Control" parent="Pantalla/Superior" unique_id=423612038]
+layout_mode = 2
+
+[node name="Recursos" type="HBoxContainer" parent="Pantalla/Superior" unique_id=1520801683]
+layout_mode = 2
+
+[node name="ColumnaAceite" type="VBoxContainer" parent="Pantalla/Superior/Recursos" unique_id=1388960223]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="Pantalla/Superior/Recursos/ColumnaAceite" unique_id=2126271219]
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+
+[node name="AceiteTexto" type="Label" parent="Pantalla/Superior/Recursos/ColumnaAceite" unique_id=473243109]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColumnaAgua" type="VBoxContainer" parent="Pantalla/Superior/Recursos" unique_id=1605817334]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Pantalla/Superior/Recursos/ColumnaAgua" unique_id=703751262]
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+
+[node name="AguaTexto" type="Label" parent="Pantalla/Superior/Recursos/ColumnaAgua" unique_id=1437434485]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColumnaRosario" type="VBoxContainer" parent="Pantalla/Superior/Recursos" unique_id=1185960372]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Pantalla/Superior/Recursos/ColumnaRosario" unique_id=1921393387]
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+
+[node name="RosarioTexto" type="Label" parent="Pantalla/Superior/Recursos/ColumnaRosario" unique_id=839564719]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Pantalla" unique_id=864205017]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Inferior" type="VBoxContainer" parent="Pantalla" unique_id=196221834]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Aviso" type="Label" parent="Pantalla/Inferior" unique_id=1076732139]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Objetivo" type="Label" parent="Pantalla/Inferior" unique_id=1205833102]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Contrato" type="Label" parent="Pantalla/Inferior" unique_id=1440505791]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AvisoTimer" type="Timer" parent="." unique_id=430139362]
+unique_name_in_owner = true

@@ -1,7 +1,7 @@
 class_name Interactable
 extends Area2D
 
-@export var prompt_text: String = "Interactuar"
+@export var prompt_text: String = ""
 
 @export var interaction_priority: int = 0
 
@@ -42,7 +42,7 @@ func set_focused(value: bool) -> void:
 	if prompt_label == null:
 		return
 	#print("sale la e")
-	prompt_label.text = "[E] " + prompt_text
+	prompt_label.text = "e" + prompt_text
 	prompt_label.visible = value and is_enabled
 
 
