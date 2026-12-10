@@ -4,6 +4,7 @@ enum State {
 	IDLE,
 	WALK,
 	DASH,
+	DASH_RECOVERY,
 	LOCKED
 }
 
@@ -14,8 +15,9 @@ enum State {
 
 @export_group("Dash")
 @export_range(1.0, 1000.0) var dash_speed: float = 280.0
-@export_range(0.01, 1.0) var dash_duration: float = 0.12
+@export_range(0.01, 1.0) var dash_duration: float = 0.10
 @export_range(0.0, 3.0) var dash_cooldown: float = 0.45
+@export var dash_recovery_friction: float = 500.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interactor: Node = get_node_or_null("Interactor")
@@ -67,14 +69,23 @@ func _physics_process(delta: float) -> void:
 			direction * max_speed,
 			acceleration * delta
 		)
-
 		state = State.WALK
 	else:
+		var current_friction := friction
+
+		if state == State.DASH_RECOVERY:
+			current_friction = dash_recovery_friction
+
 		velocity = velocity.move_toward(
 			Vector2.ZERO,
-			friction * delta
+			current_friction * delta
 		)
-		state = State.IDLE
+
+		if velocity.is_zero_approx():
+			velocity = Vector2.ZERO
+			state = State.IDLE
+		elif state != State.DASH_RECOVERY:
+			state = State.IDLE
 
 	move_and_slide()
 	update_animation()
@@ -102,10 +113,11 @@ func move_dash(delta: float) -> void:
 
 
 func finish_dash() -> void:
-	velocity = velocity.move_toward(Vector2.ZERO,(friction*0.0166666*0.2))
+	# Conserva la velocidad para que la recuperación
+	# desacelere el impulso gradualmente.
 	dash_time_left = 0.0
 	cooldown_left = dash_cooldown
-	state = State.WALK
+	state = State.DASH_RECOVERY
 
 	update_animation()
 
@@ -115,7 +127,7 @@ func set_movement_locked(locked: bool) -> void:
 		velocity = Vector2.ZERO
 		dash_time_left = 0.0
 		state = State.LOCKED
-	else:
+	elif state == State.LOCKED:
 		state = State.IDLE
 
 	update_animation()
@@ -138,13 +150,12 @@ func update_animation() -> void:
 	match state:
 		State.WALK:
 			action = "walk"
-
 		State.DASH:
 			action = "dash"
-
+		State.DASH_RECOVERY:
+			action = "walk"
 		State.LOCKED:
 			action = "locked"
-
 		_:
 			action = "idle"
 
@@ -160,7 +171,7 @@ func update_animation() -> void:
 			return
 
 	# Compatibilidad con las animaciones actuales del ZIP.
-	if state == State.WALK or state == State.DASH:
+	if state in [State.WALK, State.DASH, State.DASH_RECOVERY]:
 		if play_if_present(
 			"right",
 			facing_direction.x < 0.0
@@ -244,30 +255,23 @@ func play_if_present(
 	animation_name: StringName,
 	flip_sprite: bool
 ) -> bool:
-	if not sprite.sprite_frames.has_animation(
-		animation_name
-	):
+	if not sprite.sprite_frames.has_animation(animation_name):
 		return false
 
-	if sprite.sprite_frames.get_frame_count(
-		animation_name
-	) == 0:
+	if sprite.sprite_frames.get_frame_count(animation_name) == 0:
 		return false
 
 	sprite.flip_h = flip_sprite
 
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
-
 	elif not sprite.is_playing():
 		var loops := sprite.sprite_frames.get_animation_loop(
 			animation_name
 		)
 
 		var final_frame := (
-			sprite.sprite_frames.get_frame_count(
-				animation_name
-			) - 1
+			sprite.sprite_frames.get_frame_count(animation_name) - 1
 		)
 
 		if loops or sprite.frame != final_frame:
