@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://xs47f6vkwpqa"]
 
-[ext_resource type="FontFile" uid="uid://bcdhq7roc38m1" path="res://resources/PixeloidSans.ttf" id="1_a42ae"]
+[ext_resource type="FontFile" uid="uid://ug2o5ngwqyvt" path="res://resources/Minecraft_pixel_1px_spacing.otf" id="1_a42ae"]
 
 [resource]
 default_font = ExtResource("1_a42ae")

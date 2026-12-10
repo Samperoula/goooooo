@@ -1,0 +1,42 @@
+[remap]
+
+importer="font_data_dynamic"
+type="FontFile"
+uid="uid://bmf2emtc8q0w8"
+path="res://.godot/imported/ac11cca9160a2872cedc96c584be853adffe21a7.woff2-9de639aae79a2c729bed639e25bda93e.fontdata"
+
+[deps]
+
+source_file="res://resources/ac11cca9160a2872cedc96c584be853adffe21a7.woff2"
+dest_files=["res://.godot/imported/ac11cca9160a2872cedc96c584be853adffe21a7.woff2-9de639aae79a2c729bed639e25bda93e.fontdata"]
+
+[params]
+
+Rendering=null
+antialiasing=1
+generate_mipmaps=false
+disable_embedded_bitmaps=true
+multichannel_signed_distance_field=false
+msdf_pixel_range=8
+msdf_size=48
+allow_system_fallback=true
+force_autohinter=false
+modulate_color_glyphs=false
+hinting=0
+subpixel_positioning=1
+keep_rounding_remainders=true
+oversampling=0.0
+Fallbacks=null
+fallbacks=[]
+Compress=null
+compress=true
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "Nueva Configuración",
+"size": Vector2i(16, 0),
+&"variation_embolden": 0.0
+}]
+language_support={}
+script_support={}
+opentype_features={}
