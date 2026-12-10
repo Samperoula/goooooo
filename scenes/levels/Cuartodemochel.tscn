@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://bygb6yqq1hbbk"]
 
+[ext_resource type="PackedScene" uid="uid://d317uwxr4c4re" path="res://scenes/player/cantuña.tscn" id="1_wotpn"]
+
 [node name="Cuartodemochel" type="Node2D" unique_id=1065096864]
+
+[node name="cantuña" parent="." unique_id=2031985943 instance=ExtResource("1_wotpn")]
+position = Vector2(23, 33)
