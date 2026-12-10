@@ -4,6 +4,7 @@ extends Area2D
 @export var actor_path: NodePath = NodePath("..")
 
 var actor: Node2D
+var interaccion_habilitada := true
 
 var nearby_objects: Array[Interactable] = []
 
@@ -20,12 +21,12 @@ func _ready() -> void:
 
 # Actualiza el objeto seleccionado.
 func _physics_process(_delta: float) -> void:
-	update_current_target()
+	if interaccion_habilitada:
+		update_current_target()
 
 
 # Registrar objetos que entran en el detector.
 func _on_area_entered(area: Area2D) -> void:
-	print("entro")
 	var target := area as Interactable
 
 	if target == null:
@@ -37,7 +38,6 @@ func _on_area_entered(area: Area2D) -> void:
 
 # Eliminar objetos que salen del detector.
 func _on_area_exited(area: Area2D) -> void:
-	print("salio")
 	var target := area as Interactable
 
 	if target == null:
@@ -103,6 +103,9 @@ func update_current_target() -> void:
 # Recibir la pulsación de E.
 func _unhandled_input(event: InputEvent) -> void:
 
+	if not interaccion_habilitada or not EstadoJugador.partida_activa():
+		return
+
 	if event.is_action_pressed("interact") and not event.is_echo():
 
 		if is_instance_valid(current_target):
@@ -119,3 +122,10 @@ func set_facing_direction(direction: Vector2) -> void:
 		return
 
 	position = direction.normalized() * 12.0
+
+
+func habilitar_interaccion(habilitada: bool) -> void:
+	interaccion_habilitada = habilitada
+	if not habilitada and is_instance_valid(current_target):
+		current_target.set_focused(false)
+		current_target = null

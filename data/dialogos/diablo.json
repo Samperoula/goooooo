@@ -1,0 +1,17 @@
+{
+  "oferta_combate": {
+    "entrada": "oferta",
+    "pausa_mundo": true,
+    "nodos": {
+      "oferta": {
+        "texto": "¿Ganar por 25 de Alma y Sospecha?",
+        "segundos": 2,
+        "agotado": "rechazar",
+        "opciones": [
+          { "id": "aceptar", "texto": "Aceptar", "accion": "aceptar_oferta_combate" },
+          { "id": "rechazar", "texto": "Rechazar", "rechazar": true }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "pacto_taller": {
+    "entrada": "llegada",
+    "nodos": {
+      "llegada": { "texto": "Yo puedo terminar el atrio. Solo te pido tu alma.", "siguiente": "juramento" },
+      "juramento": { "hablante": "cantuna", "texto": "Toda piedra estará en su lugar.", "accion": "firmar_pacto" }
+    }
+  }
+}

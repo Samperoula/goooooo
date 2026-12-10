@@ -24,7 +24,6 @@ EstadoJugador="*uid://cmiora6pa2uir"
 window/size/viewport_width=400
 window/size/viewport_height=270
 window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
 
 [gui]
 

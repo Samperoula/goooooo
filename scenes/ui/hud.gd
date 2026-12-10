@@ -3,15 +3,11 @@ extends CanvasLayer
 @onready var vida_barra: BarraPixelHUD = %Vida
 @onready var alma_barra: BarraPixelHUD = %Alma
 @onready var sospecha_barra: BarraPixelHUD = %Sospecha
-#@onready var vida_texto: Label = %VidaTexto
-#@onready var alma_texto: Label = %AlmaTexto
-#@onready var sospecha_texto: Label = %SospechaTexto
-@onready var aceite_texto: Label = %AceiteTexto
-@onready var agua_texto: Label = %AguaTexto
-@onready var rosario_texto: Label = %RosarioTexto
+@onready var aceite_texto: Label = %Farol.get_node("Numero")
+@onready var agua_texto: Label = %Agua.get_node("Numero")
+@onready var rosario_texto: Label = %Rosario.get_node("Numero")
 @onready var objetivo: Label = %Objetivo
 @onready var contrato: Label = %Contrato
-#@onready var campanadas: Label = %Campanadas
 @onready var aviso: Label = %Aviso
 @onready var aviso_timer: Timer = $AvisoTimer
 
@@ -35,9 +31,6 @@ func _actualizar_estadisticas() -> void:
 	vida_barra.valor = EstadoJugador.vida
 	alma_barra.valor = EstadoJugador.alma
 	sospecha_barra.valor = EstadoJugador.sospecha
-	#vida_texto.text = "Vida %d" % EstadoJugador.vida
-	#alma_texto.text = "Alma %d" % EstadoJugador.alma
-	#sospecha_texto.text = "Sospecha %d" % EstadoJugador.sospecha
 
 
 func _actualizar_recursos() -> void:
@@ -61,10 +54,6 @@ func _actualizar_progreso() -> void:
 	contrato.text = "Contrato %d/%d" % [
 		EstadoJugador.cantidad_paginas(), EstadoJugador.PAGINAS.size()
 	]
-	#campanadas.text = "Campanadas %d/%d" % [
-	#	EstadoJugador.campanadas, EstadoJugador.TOTAL_CAMPANADAS
-	#]
-	#campanadas.visible = EstadoJugador.hito >= EstadoJugador.Hito.RESISTIR
 
 
 func _mostrar_aviso(texto: String) -> void:

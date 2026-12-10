@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combate/cargador.gd" id="1_enemigo"]
+[ext_resource type="Script" path="res://scripts/combate/zona_visible.gd" id="2_zona"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cuerpo"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_impacto"]
+radius = 8.0
+
+[node name="Cargador" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_enemigo")
+
+[node name="Aspecto" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-8, -2, -5, -9, 5, -9, 8, -2, 7, 7, -7, 7)
+color = Color(0.69, 0.28, 0.33, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cuerpo")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_impacto")
+
+[node name="ZonaVisible" type="Node2D" parent="."]
+script = ExtResource("2_zona")
+
+[node name="Voluntad" type="Label" parent="."]
+offset_left = -15.0
+offset_top = -21.0
+offset_right = 15.0
+offset_bottom = -10.0
+horizontal_alignment = 1
+mouse_filter = 2

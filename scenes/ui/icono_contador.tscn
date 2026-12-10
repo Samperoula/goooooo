@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://resources/item.png" id="1_item"]
+
+[node name="IconoContador" type="TextureRect"]
+offset_right = 16.0
+offset_bottom = 16.0
+texture = ExtResource("1_item")
+mouse_filter = 2
+
+[node name="Numero" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -10.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 8
+theme_override_constants/outline_size = 2
+text = "—"
+horizontal_alignment = 2
+vertical_alignment = 2
+mouse_filter = 2

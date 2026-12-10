@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dpyp45l522dr" path="res://resources/Cantuña corriendo.png" id="3_70uxf"]
 [ext_resource type="Script" uid="uid://tsamyksfpjqn" path="res://scripts/player_interactor.gd" id="4_4i2cs"]
 
+[ext_resource type="Script" path="res://scripts/combate/combate_cantuna.gd" id="5_combate"]
+[ext_resource type="Script" path="res://scripts/combate/zona_visible.gd" id="6_zona"]
+
 [sub_resource type="Gradient" id="Gradient_1biof"]
 interpolation_mode = 2
 interpolation_color_space = 2
@@ -80,7 +83,8 @@ height = 14.444445
 [sub_resource type="CircleShape2D" id="CircleShape2D_odqnm"]
 radius = 11.0
 
-[node name="cantuña" type="CharacterBody2D" unique_id=2031985943]
+[node name="cantuña" type="CharacterBody2D" unique_id=2031985943 groups=["cantuna"]]
+collision_layer = 2
 script = ExtResource("1_i8efe")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1384401226]
@@ -109,5 +113,17 @@ script = ExtResource("4_4i2cs")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor" unique_id=12581075]
 shape = SubResource("CircleShape2D_odqnm")
 
-[connection signal="body_entered" from="Interactor" to="Interactor" method="_on_area_entered"]
-[connection signal="body_exited" from="Interactor" to="Interactor" method="_on_area_exited"]
+[node name="Combate" type="Node2D" parent="."]
+script = ExtResource("5_combate")
+z_index = 1
+
+[node name="ZonaVisible" type="Node2D" parent="Combate"]
+script = ExtResource("6_zona")
+
+[node name="Hurtbox" type="Area2D" parent="Combate"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Combate/Hurtbox"]
+shape = SubResource("CapsuleShape2D_fulsm")

@@ -1,18 +1,8 @@
-
 extends Interactable
 
-@export_multiline var letter_content: String = ""
-
-var has_been_read: bool = false
+@export var dialogue_id: StringName = &"carta_taller"
 
 
 func interact(actor: Node) -> void:
-
-	if not can_interact(actor):
-		return
-
-	print("Cantuña está leyendo la carta.")
-
-	print(letter_content)
-
-	has_been_read = true
+	if can_interact(actor):
+		Dialogos.solicitar(dialogue_id, self)

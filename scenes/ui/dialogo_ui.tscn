@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bcl5kq8o5gg0h" path="res://scripts/dialogos/dialogo_ui.gd" id="1_vista"]
+[ext_resource type="Texture2D" uid="uid://fcik6odc11jf" path="res://resources/dialogtexto.png" id="2_marco"]
+
+[node name="DialogoUI" type="CanvasLayer"]
+layer = 12
+process_mode = 3
+script = ExtResource("1_vista")
+
+[node name="Caja" type="Control" parent="."]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.5
+offset_top = -77.0
+offset_right = 108.5
+offset_bottom = -6.0
+mouse_filter = 2
+
+[node name="Marco" type="TextureRect" parent="Caja"]
+offset_right = 217.0
+offset_bottom = 71.0
+texture = ExtResource("2_marco")
+mouse_filter = 2
+
+[node name="Retrato" type="TextureRect" parent="Caja"]
+offset_right = 217.0
+offset_bottom = 71.0
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Texto" type="RichTextLabel" parent="Caja"]
+offset_left = 63.0
+offset_top = 10.0
+offset_right = 201.0
+offset_bottom = 43.0
+theme_override_colors/default_color = Color(0.06, 0.06, 0.06, 1)
+theme_override_constants/line_separation = 1
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="OpcionIzquierda" type="Label" parent="Caja"]
+offset_left = 62.0
+offset_top = 44.0
+offset_right = 126.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.06, 0.06, 0.06, 1)
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+
+[node name="OpcionDerecha" type="Label" parent="Caja"]
+offset_left = 131.0
+offset_top = 44.0
+offset_right = 201.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.06, 0.06, 0.06, 1)
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+
+[node name="Ayuda" type="Label" parent="Caja"]
+offset_left = 141.0
+offset_top = 54.0
+offset_right = 200.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 2
+mouse_filter = 2

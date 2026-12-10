@@ -14,6 +14,7 @@ enum State {
 @export var friction: float = 4000.0
 
 @export_group("Dash")
+@export var usar_dash := false
 @export_range(1.0, 1000.0) var dash_speed: float = 280.0
 @export_range(0.01, 1.0) var dash_duration: float = 0.10
 @export_range(0.0, 3.0) var dash_cooldown: float = 0.45
@@ -22,6 +23,9 @@ enum State {
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interactor: Node = get_node_or_null("Interactor")
 
+@onready var combate: CombateCantuna = $Combate
+
+var controles_habilitados := true
 var state: State = State.IDLE
 
 var facing_direction: Vector2 = Vector2.DOWN
@@ -41,7 +45,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
 
-	if state == State.LOCKED:
+	if not controles_habilitados or state == State.LOCKED or not EstadoJugador.partida_activa():
 		return
 
 	if state == State.DASH:
@@ -59,14 +63,14 @@ func _physics_process(delta: float) -> void:
 		facing_direction = direction.normalized()
 		update_interactor()
 
-	if Input.is_action_just_pressed("dash") and cooldown_left <= 0.0:
+	if usar_dash and Input.is_action_just_pressed("dash") and cooldown_left <= 0.0:
 		start_dash()
 		move_dash(delta)
 		return
 
 	if direction != Vector2.ZERO:
 		velocity = velocity.move_toward(
-			direction * max_speed,
+			direction * max_speed * combate.multiplicador_movimiento(),
 			acceleration * delta
 		)
 		state = State.WALK
@@ -87,8 +91,25 @@ func _physics_process(delta: float) -> void:
 		elif state != State.DASH_RECOVERY:
 			state = State.IDLE
 
+	velocity += combate.empuje
 	move_and_slide()
+	velocity -= combate.empuje
 	update_animation()
+
+
+func habilitar_controles(habilitados: bool) -> void:
+	controles_habilitados = habilitados
+	combate.habilitar_entrada(habilitados)
+	interactor.habilitar_interaccion(habilitados)
+
+
+func reaparecer(posicion: Vector2) -> void:
+	global_position = posicion
+	velocity = Vector2.ZERO
+	state = State.IDLE
+	dash_time_left = 0.0
+	combate.restablecer()
+	$Camera2D.reset_smoothing()
 
 
 func start_dash() -> void:

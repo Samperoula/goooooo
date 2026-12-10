@@ -1,0 +1,20 @@
+{
+  "carta_taller": {
+    "entrada": "relectura",
+    "entradas_condicionales": [
+      { "si": { "hito": "LEER_CARTA" }, "ir_a": "lectura" }
+    ],
+    "nodos": {
+      "lectura": {
+        "texto": "Mañana al amanecer vence el plazo.",
+        "siguiente": "reaccion"
+      },
+      "reaccion": {
+        "hablante": "cantuna",
+        "texto": "Tengo que revisar los planos.",
+        "accion": "leer_carta"
+      },
+      "relectura": { "texto": "Mañana al amanecer vence el plazo." }
+    }
+  }
+}

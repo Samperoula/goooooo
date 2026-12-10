@@ -1,0 +1,20 @@
+{
+  "fraile_taller": {
+    "entrada": "pregunta",
+    "entradas_condicionales": [
+      { "si": { "decision": { "id": "fraile", "es": "desenmascarado" } }, "ir_a": "sombra" },
+      { "si": { "decision": { "id": "fraile", "es": "confesion" } }, "ir_a": "silencio" }
+    ],
+    "nodos": {
+      "pregunta": {
+        "texto": "Hijo, ¿qué llevas en la conciencia?",
+        "opciones": [
+          { "id": "confesar", "texto": "Confesar", "siguiente": "silencio", "accion": "confesar_fraile" },
+          { "id": "preguntar", "texto": "Preguntar", "siguiente": "sombra", "accion": "cuestionar_fraile", "rechazar": true }
+        ]
+      },
+      "sombra": { "hablante": "cantuna", "texto": "Esa sombra nunca fue tuya." },
+      "silencio": { "texto": "Guardaré tu secreto, Cantuña." }
+    }
+  }
+}

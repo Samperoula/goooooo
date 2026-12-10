@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cinematicas/director_taller.gd" id="1_dir"]
+[ext_resource type="Texture2D" path="res://resources/idle.png" id="2_temp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silueta"]
+atlas = ExtResource("2_temp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silueta_1"]
+atlas = ExtResource("2_temp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silueta_2"]
+atlas = ExtResource("2_temp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_silueta_3"]
+atlas = ExtResource("2_temp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_diablo"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_silueta")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_silueta_1")}],
+"loop": false,
+"name": &"aparecer",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_silueta_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_silueta_3")}],
+"loop": true,
+"name": &"espera",
+"speed": 4.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_silueta_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_silueta")}],
+"loop": false,
+"name": &"irse",
+"speed": 4.0
+}]
+
+[sub_resource type="Animation" id="Animation_entrada"]
+resource_name = "entrada"
+length = 0.65
+tracks/0/type = "value"
+tracks/0/path = NodePath("Plano/Oscuridad:color:a")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 0.62]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Plano/Diablo:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.0]}
+
+[sub_resource type="Animation" id="Animation_salida"]
+resource_name = "salida"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath("Plano/Oscuridad:color:a")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.5), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.62, 0.0]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Plano/Diablo:modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.5), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [1.0, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cine"]
+_data = {&"entrada": SubResource("Animation_entrada"), &"salida": SubResource("Animation_salida")}
+
+[node name="DirectorTaller" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_dir")
+
+[node name="Plano" type="Control" parent="."]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Oscuridad" type="ColorRect" parent="Plano"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.035, 0.06, 0)
+mouse_filter = 2
+
+[node name="Diablo" type="AnimatedSprite2D" parent="Plano"]
+position = Vector2(107, 72)
+modulate = Color(0.95, 0.37, 0.45, 0)
+sprite_frames = SubResource("SpriteFrames_diablo")
+animation = &"aparecer"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_cine")}
