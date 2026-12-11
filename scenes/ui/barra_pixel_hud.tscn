@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtbqajy6ojr1e"]
 
-[ext_resource type="Script" uid="uid://0s347lp6rgob" path="res://barra_pixel_hud.gd" id="1_tyk8c"]
+[ext_resource type="Script" uid="uid://538jsro3jsyo" path="res://scripts/misc/barra_pixel_hud.gd" id="1_tyk8c"]
 [ext_resource type="Texture2D" uid="uid://ejx5o55bfytw" path="res://resources/healthbar.png" id="2_w3u5i"]
 
 [node name="BarraPixelHUD" type="Control" unique_id=1384411701]
