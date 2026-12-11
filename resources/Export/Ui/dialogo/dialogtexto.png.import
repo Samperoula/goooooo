@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vmwc3wudif4t"
-path="res://.godot/imported/dialogtexto.png-35f614e681c5331ffa3d7005e58d9a3f.ctex"
+uid="uid://ceglqsuujclmh"
+path="res://.godot/imported/dialogtexto.png-823d1d8fdcbb9b2eef997364d51a48dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Export/dialogtexto.png"
-dest_files=["res://.godot/imported/dialogtexto.png-35f614e681c5331ffa3d7005e58d9a3f.ctex"]
+source_file="res://resources/Export/Ui/dialogo/dialogtexto.png"
+dest_files=["res://.godot/imported/dialogtexto.png-823d1d8fdcbb9b2eef997364d51a48dd.ctex"]
 
 [params]
 

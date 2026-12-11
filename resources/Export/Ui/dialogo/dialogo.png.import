@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0tbjbs4m06b0"
-path="res://.godot/imported/boton_normal.png-f03a5eacff92b18e405bef0e1b3f5095.ctex"
+uid="uid://c5oleyt0y7kbd"
+path="res://.godot/imported/dialogo.png-3a00abf023f02028d6a424e6f18b8c40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Export/boton_normal.png"
-dest_files=["res://.godot/imported/boton_normal.png-f03a5eacff92b18e405bef0e1b3f5095.ctex"]
+source_file="res://resources/Export/Ui/dialogo/dialogo.png"
+dest_files=["res://.godot/imported/dialogo.png-3a00abf023f02028d6a424e6f18b8c40.ctex"]
 
 [params]
 

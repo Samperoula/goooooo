@@ -244,7 +244,15 @@ func try_animation(
 
 		if play_if_present(vertical_animation, false):
 			return true
-
+			
+	if action == "walk":
+		var cardinal := direction_name.get_slice("_", 0)
+		if cardinal == "left":
+			if play_if_present(&"right", true):
+				return true
+		elif play_if_present(StringName(cardinal), false):
+			return true
+			
 	return play_if_present(
 		action,
 		facing_direction.x < 0.0
