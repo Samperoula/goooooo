@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://cw1ch5i66x03c"]
 
 [ext_resource type="Script" uid="uid://50hsxqfvumme" path="res://scripts/niveles/testmenu.gd" id="1_fwbvv"]
+[ext_resource type="Shader" uid="uid://ch1w1i1am4ygt" path="res://scripts/crt.gdshader" id="2_kq61n"]
 [ext_resource type="PackedScene" uid="uid://cr2p4igv6om6s" path="res://scenes/levels/cuarto_nivel1.tscn" id="2_qrfnf"]
 [ext_resource type="PackedScene" uid="uid://bk177m266w6rk" path="res://scenes/ui/hud.tscn" id="3_67jwg"]
-[ext_resource type="Texture2D" uid="uid://df2p3r3852hs2" path="res://resources/Efecto tv 1.png" id="3_fwbvv"]
+[ext_resource type="Texture2D" uid="uid://dmkkj1t6f1pp7" path="res://resources/Export/Ui/Televisor.png" id="4_67jwg"]
+[ext_resource type="Script" uid="uid://cv8u1wwd2kodo" path="res://scripts/misc/caja_dialogo.gd" id="4_nhvbt"]
 [ext_resource type="Texture2D" uid="uid://lufh5yus11sq" path="res://resources/Export/Ui/boton_normal.png" id="4_qrfnf"]
 [ext_resource type="Texture2D" uid="uid://cwyuopi20airf" path="res://resources/Export/Ui/boton_pressed.png" id="5_67jwg"]
+[ext_resource type="Texture2D" uid="uid://c5oleyt0y7kbd" path="res://resources/Export/Ui/dialogo/dialogo.png" id="5_kq61n"]
 [ext_resource type="Texture2D" uid="uid://bkk1nwjq2uff7" path="res://resources/Export/Ui/boton_hover.png" id="6_wrynm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_odqnm"]
+shader = ExtResource("2_kq61n")
+shader_parameter/encendido = 1.0
+shader_parameter/estatica = 0.0050000002375
+shader_parameter/fuerza_lineas = 0.010000000475
+shader_parameter/curvatura = 0.0
+shader_parameter/vineta = 0.2790000132525
 
 [node name="Control" type="Control" unique_id=1320560961 node_paths=PackedStringArray("screen_container")]
 layout_mode = 3
@@ -39,25 +50,78 @@ color = Color(0, 0, 0, 1)
 clip_contents = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.135
-anchor_top = 0.14600001
-anchor_right = 0.67300004
-anchor_bottom = 0.85800004
+anchor_left = 0.085
+anchor_top = 0.13700001
+anchor_right = 0.69600004
+anchor_bottom = 0.874
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="screen_container" type="SubViewportContainer" parent="MarginContainer2" unique_id=1517885298]
+material = SubResource("ShaderMaterial_odqnm")
 layout_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="RPGViewport" type="SubViewport" parent="MarginContainer2/screen_container" unique_id=1837718283]
 handle_input_locally = false
 canvas_item_default_texture_filter = 0
-size = Vector2i(255, 198)
+size = Vector2i(245, 201)
 render_target_update_mode = 4
 
 [node name="Cuarto_Nivel1" parent="MarginContainer2/screen_container/RPGViewport" unique_id=9897123 instance=ExtResource("2_qrfnf")]
 
 [node name="Hud" parent="MarginContainer2/screen_container/RPGViewport" unique_id=2111886759 instance=ExtResource("3_67jwg")]
+
+[node name="Dialogos" type="CanvasLayer" parent="MarginContainer2/screen_container/RPGViewport" unique_id=659852387]
+layer = 20
+
+[node name="CajaDialogo" type="Control" parent="MarginContainer2/screen_container/RPGViewport/Dialogos" unique_id=134363577]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_nhvbt")
+
+[node name="Panel" type="Control" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo" unique_id=51733429]
+clip_contents = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Marco" type="TextureRect" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo/Panel" unique_id=107302209]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_kq61n")
+
+[node name="Retrato" type="TextureRect" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo/Panel" unique_id=540140544]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Nombre" type="Label" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo/Panel" unique_id=1104778260]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 9.0
+
+[node name="Cuerpo" type="Label" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo/Panel" unique_id=203198432]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 9.0
+
+[node name="Pie" type="Label" parent="MarginContainer2/screen_container/RPGViewport/Dialogos/CajaDialogo/Panel" unique_id=144297245]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 9.0
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer2/screen_container/RPGViewport" unique_id=1956861815]
+offset_left = -49.700012
+offset_top = -46.985004
+offset_right = 278.7
+offset_bottom = 236.985
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=609514045]
 layout_mode = 1
@@ -70,7 +134,7 @@ metadata/_edit_lock_ = true
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=639826998]
 layout_mode = 2
-texture = ExtResource("3_fwbvv")
+texture = ExtResource("4_67jwg")
 expand_mode = 2
 stretch_mode = 5
 
@@ -95,10 +159,10 @@ texture_hover = ExtResource("6_wrynm")
 
 [node name="Label" type="Label" parent="." unique_id=2050667604]
 layout_mode = 0
-offset_left = 304.0
-offset_top = 21.0
-offset_right = 347.0
-offset_bottom = 41.0
+offset_left = 147.0
+offset_top = 114.0
+offset_right = 190.0
+offset_bottom = 134.0
 text = "test"
 
 [connection signal="pressed" from="tv_button" to="." method="_on_tv_button_pressed"]

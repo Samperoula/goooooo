@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://tsamyksfpjqn" path="res://scripts/player/player_interactor.gd" id="4_4i2cs"]
 [ext_resource type="Texture2D" uid="uid://c2er2teaytjrx" path="res://resources/Export/Cantuña/Cantuña corriendo.chel.png" id="4_a03ko"]
 [ext_resource type="Texture2D" uid="uid://u4m6gcmk0jc" path="res://resources/Export/Cantuña/Cantuña arriba.png" id="5_m5hlh"]
+[ext_resource type="Script" uid="uid://bn02x8v7plqjn" path="res://scripts/misc/ataque_cuerpo_a_cuerpo.gd" id="7_a03ko"]
 
 [sub_resource type="Gradient" id="Gradient_1biof"]
 interpolation_mode = 2
@@ -162,7 +163,11 @@ height = 14.444445
 [sub_resource type="CircleShape2D" id="CircleShape2D_odqnm"]
 radius = 11.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1j6jb"]
+
 [node name="cantuña" type="CharacterBody2D" unique_id=2031985943]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_i8efe")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1384401226]
@@ -189,6 +194,11 @@ script = ExtResource("4_4i2cs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactor" unique_id=12581075]
 shape = SubResource("CircleShape2D_odqnm")
+
+[node name="Ataque" type="ShapeCast2D" parent="." unique_id=372945387]
+shape = SubResource("CircleShape2D_1j6jb")
+collision_mask = 4
+script = ExtResource("7_a03ko")
 
 [connection signal="body_entered" from="Interactor" to="Interactor" method="_on_area_entered"]
 [connection signal="body_exited" from="Interactor" to="Interactor" method="_on_area_exited"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bk177m266w6rk"]
 
-[ext_resource type="PackedScene" uid="uid://dtbqajy6ojr1e" path="res://barra_pixel_hud.tscn" id="1_0mwgc"]
-[ext_resource type="Script" uid="uid://2llyx6hl2fiq" path="res://scenes/ui/hud.gd" id="1_bo48s"]
+[ext_resource type="PackedScene" uid="uid://dtbqajy6ojr1e" path="res://scenes/ui/barra_pixel_hud.tscn" id="1_0mwgc"]
+[ext_resource type="Script" uid="uid://2llyx6hl2fiq" path="res://scripts/misc/hud.gd" id="1_bo48s"]
 [ext_resource type="Texture2D" uid="uid://ck1tv64un0t0t" path="res://resources/item.png" id="2_hqnrr"]
 
 [node name="Hud" type="CanvasLayer" unique_id=2111886759]

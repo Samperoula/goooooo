@@ -8,6 +8,11 @@ enum State {
 	LOCKED
 }
 
+@onready var ataque: AtaqueCuerpoACuerpo = $Ataque
+
+var invulnerabilidad_restante: float = 0.0
+
+
 @export_group("Movimiento")
 @export var max_speed: float = 100.0
 @export var acceleration: float = 1500.0
@@ -40,8 +45,22 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
+	invulnerabilidad_restante = maxf(invulnerabilidad_restante - delta, 0.0)
+
+	if not EstadoJugador.partida_activa():
+		ataque.cancelar()
+		velocity = Vector2.ZERO
+		if state != State.LOCKED and state != State.IDLE:
+			state = State.IDLE
+			dash_time_left = 0.0
+			update_animation()
+		return
 
 	if state == State.LOCKED:
+		return
+
+	if ataque.esta_ocupado():
+		ataque.avanzar(delta)
 		return
 
 	if state == State.DASH:
@@ -64,6 +83,13 @@ func _physics_process(delta: float) -> void:
 		move_dash(delta)
 		return
 
+	if Input.is_action_just_pressed("attack"):
+		velocity = Vector2.ZERO
+		state = State.IDLE
+		ataque.iniciar(_direccion_de_ataque())
+		update_animation()
+		return
+
 	if direction != Vector2.ZERO:
 		velocity = velocity.move_toward(
 			direction * max_speed,
@@ -72,7 +98,6 @@ func _physics_process(delta: float) -> void:
 		state = State.WALK
 	else:
 		var current_friction := friction
-
 		if state == State.DASH_RECOVERY:
 			current_friction = dash_recovery_friction
 
@@ -89,7 +114,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_animation()
-
 
 func start_dash() -> void:
 	state = State.DASH
@@ -286,3 +310,24 @@ func play_if_present(
 			sprite.play(animation_name)
 
 	return true
+
+func _direccion_de_ataque() -> Vector2:
+	match animation_direction().get_slice("_", 0):
+		"up":
+			return Vector2.UP
+		"left":
+			return Vector2.LEFT
+		"right":
+			return Vector2.RIGHT
+		_:
+			return Vector2.DOWN
+
+
+func recibir_golpe(cantidad: int) -> void:
+	if cantidad <= 0 or state == State.LOCKED:
+		return
+	if invulnerabilidad_restante > 0.0 or not EstadoJugador.partida_activa():
+		return
+
+	invulnerabilidad_restante = 0.45
+	EstadoJugador.recibir_dano(cantidad)
