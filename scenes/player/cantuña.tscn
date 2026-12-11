@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d317uwxr4c4re"]
 
-[ext_resource type="Script" uid="uid://c54i0r4gmyuuq" path="res://scripts/cantuña.gd" id="1_i8efe"]
-[ext_resource type="Texture2D" uid="uid://ytjkpnkrcrg2" path="res://resources/Cantuñachel_idle.png" id="2_4i2cs"]
+[ext_resource type="Script" uid="uid://c54i0r4gmyuuq" path="res://scripts/player/cantuña.gd" id="1_i8efe"]
+[ext_resource type="Texture2D" uid="uid://bx753wk7crjyv" path="res://resources/Export/Cantuña/Cantuña.png" id="2_4i2cs"]
 [ext_resource type="Texture2D" uid="uid://bn3gi1x32vuuj" path="res://resources/Export/Cantuña/Cantuña abajo.png" id="2_134ct"]
-[ext_resource type="Script" uid="uid://tsamyksfpjqn" path="res://scripts/player_interactor.gd" id="4_4i2cs"]
+[ext_resource type="Script" uid="uid://tsamyksfpjqn" path="res://scripts/player/player_interactor.gd" id="4_4i2cs"]
 [ext_resource type="Texture2D" uid="uid://c2er2teaytjrx" path="res://resources/Export/Cantuña/Cantuña corriendo.chel.png" id="4_a03ko"]
 [ext_resource type="Texture2D" uid="uid://u4m6gcmk0jc" path="res://resources/Export/Cantuña/Cantuña arriba.png" id="5_m5hlh"]
 

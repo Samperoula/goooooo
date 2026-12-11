@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpyp45l522dr"
-path="res://.godot/imported/Cantuña corriendo.png-c10555cb8a9a4a6f78c9aa1a2fee7d1b.ctex"
+uid="uid://cdv2pm8ry8c2q"
+path="res://.godot/imported/idle.png-b506e37abf27c2966a92ce846ee1ae79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Cantuña corriendo.png"
-dest_files=["res://.godot/imported/Cantuña corriendo.png-c10555cb8a9a4a6f78c9aa1a2fee7d1b.ctex"]
+source_file="res://resources/Export/Player/idle.png"
+dest_files=["res://.godot/imported/idle.png-b506e37abf27c2966a92ce846ee1ae79.ctex"]
 
 [params]
 

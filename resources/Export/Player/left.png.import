@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlcu28k0ourow"
-path="res://.godot/imported/cantuña1.png-a9bdeb133508e18961a19057c0b31c88.ctex"
+uid="uid://wv4trlme2pvi"
+path="res://.godot/imported/left.png-84b4257a5f8d4b4e1e46f27c8c416d62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/cantuña1.png"
-dest_files=["res://.godot/imported/cantuña1.png-a9bdeb133508e18961a19057c0b31c88.ctex"]
+source_file="res://resources/Export/Player/left.png"
+dest_files=["res://.godot/imported/left.png-84b4257a5f8d4b4e1e46f27c8c416d62.ctex"]
 
 [params]
 

@@ -1,30 +1,8 @@
 [gd_scene format=4 uid="uid://cr2p4igv6om6s"]
 
-[ext_resource type="Texture2D" uid="uid://cc7g1gj8imobp" path="res://resources/demoassets.png" id="1_blesk"]
 [ext_resource type="PackedScene" uid="uid://d317uwxr4c4re" path="res://scenes/player/cantuña.tscn" id="2_4khya"]
-[ext_resource type="Texture2D" uid="uid://io0ktmcjc520" path="res://resources/Cuarto Cantuña.png" id="2_13f4m"]
-[ext_resource type="PackedScene" uid="uid://c7k3t727kioai" path="res://scenes/world.tscn" id="4_13f4m"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pjo6e"]
-texture = ExtResource("1_blesk")
-0:0/0 = 0
-1:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-8:1/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-7:4/0 = 0
+[ext_resource type="Texture2D" uid="uid://d3wy4sao7icvu" path="res://resources/Export/Cuarto Cantuña.png" id="2_13f4m"]
+[ext_resource type="PackedScene" uid="uid://c7k3t727kioai" path="res://scenes/levels/world.tscn" id="4_13f4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lyovu"]
 texture = ExtResource("2_13f4m")
@@ -96,7 +74,6 @@ texture = ExtResource("2_13f4m")
 4:11/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_odqnm"]
-sources/0 = SubResource("TileSetAtlasSource_pjo6e")
 sources/1 = SubResource("TileSetAtlasSource_lyovu")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4khya"]

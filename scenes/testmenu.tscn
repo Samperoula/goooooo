@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cr2p4igv6om6s" path="res://scenes/levels/cuarto_nivel1.tscn" id="2_qrfnf"]
 [ext_resource type="PackedScene" uid="uid://bk177m266w6rk" path="res://scenes/ui/hud.tscn" id="3_67jwg"]
 [ext_resource type="Texture2D" uid="uid://df2p3r3852hs2" path="res://resources/Efecto tv 1.png" id="3_fwbvv"]
-[ext_resource type="Texture2D" uid="uid://c4f1gwu6amix7" path="res://resources/boton_normal.png" id="4_qrfnf"]
-[ext_resource type="Texture2D" uid="uid://hs5dpak1at4" path="res://resources/boton_pressed.png" id="5_67jwg"]
-[ext_resource type="Texture2D" uid="uid://3wjj52wcuniv" path="res://resources/boton_hover.png" id="6_wrynm"]
+[ext_resource type="Texture2D" uid="uid://lufh5yus11sq" path="res://resources/Export/Ui/boton_normal.png" id="4_qrfnf"]
+[ext_resource type="Texture2D" uid="uid://cwyuopi20airf" path="res://resources/Export/Ui/boton_pressed.png" id="5_67jwg"]
+[ext_resource type="Texture2D" uid="uid://bkk1nwjq2uff7" path="res://resources/Export/Ui/boton_hover.png" id="6_wrynm"]
 
 [node name="Control" type="Control" unique_id=1320560961 node_paths=PackedStringArray("screen_container")]
 layout_mode = 3
@@ -92,14 +92,13 @@ offset_bottom = 32.0
 texture_normal = ExtResource("4_qrfnf")
 texture_pressed = ExtResource("5_67jwg")
 texture_hover = ExtResource("6_wrynm")
-metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="." unique_id=2050667604]
 layout_mode = 0
-offset_left = 355.0
-offset_top = 17.0
-offset_right = 398.0
-offset_bottom = 37.0
+offset_left = 304.0
+offset_top = 21.0
+offset_right = 347.0
+offset_bottom = 41.0
 text = "test"
 
 [connection signal="pressed" from="tv_button" to="." method="_on_tv_button_pressed"]

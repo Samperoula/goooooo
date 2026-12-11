@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bq2wish431im"]
 
 [ext_resource type="Script" uid="uid://bai85c8k5a62c" path="res://scripts/npcgeneric.gd" id="1_12umm"]
-[ext_resource type="Texture2D" uid="uid://blihbgdktvlqa" path="res://resources/idle.png" id="2_q01m2"]
-[ext_resource type="Texture2D" uid="uid://bonfsgu30h0v3" path="res://resources/left.png" id="3_2fgab"]
-[ext_resource type="Texture2D" uid="uid://xidtleihnpkf" path="res://resources/right.png" id="4_864hw"]
+[ext_resource type="Texture2D" uid="uid://bx753wk7crjyv" path="res://resources/Export/Cantuña/Cantuña.png" id="2_q01m2"]
+[ext_resource type="Texture2D" uid="uid://wv4trlme2pvi" path="res://resources/Export/Player/left.png" id="3_2fgab"]
+[ext_resource type="Texture2D" uid="uid://c4b45w3wokd14" path="res://resources/Export/Player/right.png" id="4_864hw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_q01m2")

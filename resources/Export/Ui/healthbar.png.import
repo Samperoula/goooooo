@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3wjj52wcuniv"
-path="res://.godot/imported/boton_hover.png-97931d87cbcea79056861fbcce1c6364.ctex"
+uid="uid://c2dwk8tfharrp"
+path="res://.godot/imported/healthbar.png-2bc5b89d690a05657d353761c3e93bf1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/boton_hover.png"
-dest_files=["res://.godot/imported/boton_hover.png-97931d87cbcea79056861fbcce1c6364.ctex"]
+source_file="res://resources/Export/Ui/healthbar.png"
+dest_files=["res://.godot/imported/healthbar.png-2bc5b89d690a05657d353761c3e93bf1.ctex"]
 
 [params]
 
