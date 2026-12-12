@@ -38,7 +38,7 @@ func _ready() -> void:
 	_marca.add_theme_font_size_override("font_size", 9)
 	_marca.add_theme_color_override("font_color", Color(1, 0.87, 0.48))
 	_marca.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03))
-	_marca.add_theme_constant_override("outline_size", 3)
+	_marca.add_theme_constant_override("outline_size", 4)
 	_marca.position = Vector2(-_marca.get_minimum_size().x * 0.5, -radio - 9)
 	_marca.hide()
 	_marca.mouse_filter = Control.MOUSE_FILTER_IGNORE
