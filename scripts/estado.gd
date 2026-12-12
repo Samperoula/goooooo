@@ -37,8 +37,9 @@ var rosario := 1:
 		rosario = maxi(v, 0)
 		cambio.emit()
 
-var clausulas: Array[String] = []  ## Argumentos del contrato para los turnos del atrio
+var clausulas: Array[String] = []  ## Argumentos del contrato para la batalla del atrio
 var flags := {}                    ## Decisiones: "obrero_ayudado", "pacto_firmado", etc.
+var enemigos_derrotados: Array[String] = []
 var altares_usados: Array[String] = []
 var checkpoint := {"escena": "", "pos": Vector2.ZERO}  ## Donde revives (lo marcan los altares)
 var paginas := 0  ## Páginas del contrato encontradas en las criptas (0..3)
@@ -56,6 +57,7 @@ func reiniciar() -> void:
 	clausulas.clear()
 	flags.clear()
 	altares_usados.clear()
+	enemigos_derrotados.clear()
 	checkpoint = {"escena": "", "pos": Vector2.ZERO}
 	paginas = 0
 	tiempo_inicio = Time.get_ticks_msec()
@@ -105,6 +107,18 @@ func final_pendiente() -> String:
 	if sospecha >= SOSPECHA_MAX:
 		return "condenacion_sospecha"
 	return ""
+
+
+## Se evalúa después de la sexta campanada, con precedencia para las condenaciones.
+func resultado_amanecer() -> String:
+	var condenacion := final_pendiente()
+	if not condenacion.is_empty():
+		return condenacion
+	if not flag("amanecer"):
+		return ""
+	if flag("obrero_ayudado") and flag("fraile_desenmascarado"):
+		return "verdad_oculta"
+	return "salvacion"
 
 
 ## Umbral de alma baja (para alucinaciones y enemigos más rápidos).

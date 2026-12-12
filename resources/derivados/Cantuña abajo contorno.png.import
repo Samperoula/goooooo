@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://corv1oaajuq3r"
-path="res://.godot/imported/index.icon.png-b92c9a802ad4b78e247784454a6b506f.ctex"
+uid="uid://bpgy8odicc0t0"
+path="res://.godot/imported/Cantuña abajo contorno.png-a33d51a78ee9db084686a977b4a23013.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/index.icon.png"
-dest_files=["res://.godot/imported/index.icon.png-b92c9a802ad4b78e247784454a6b506f.ctex"]
+source_file="res://resources/derivados/Cantuña abajo contorno.png"
+dest_files=["res://.godot/imported/Cantuña abajo contorno.png-a33d51a78ee9db084686a977b4a23013.ctex"]
 
 [params]
 

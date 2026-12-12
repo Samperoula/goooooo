@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hfh05w52yu4n"
-path="res://.godot/imported/index.png-0c78d14d192abe5f22f8c25928ca1ab8.ctex"
+uid="uid://bwnq3xaumwn3p"
+path="res://.godot/imported/Cantuña corriendo.chel contorno.png-dfe077a779472e6c350684fc2c4c2ab8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/index.png"
-dest_files=["res://.godot/imported/index.png-0c78d14d192abe5f22f8c25928ca1ab8.ctex"]
+source_file="res://resources/derivados/Cantuña corriendo.chel contorno.png"
+dest_files=["res://.godot/imported/Cantuña corriendo.chel contorno.png-dfe077a779472e6c350684fc2c4c2ab8.ctex"]
 
 [params]
 

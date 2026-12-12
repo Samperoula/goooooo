@@ -27,12 +27,23 @@ func iniciar() -> void:
 
 func _despertar() -> void:
 	Juego.en_cinematica = true
-	await get_tree().create_timer(0.6).timeout
+	var mascara: int = jugador.collision_mask
+	jugador.collision_mask = 0
+	await get_tree().create_timer(0.6, false).timeout
 	await Juego.decir([
-		["Cantuña", "Achachay… (¡qué frío!) Me quedé dormido sobre los planos otra vez."],
+		["Cantuña", "Achachay… (¡qué frío!) Me quedé dormido. Todavía tengo que arreglar los planos."],
 		["", "Muévete con las FLECHAS o WASD. Interactúa con ENTER, ESPACIO, Z o E."],
 		["Fraile", "¡Cantuña! Traigo un mensaje del convento."],
 	])
+	var levantarse := create_tween()
+	jugador.set_physics_process(false)
+	jugador.update_facing_direction(Vector2.RIGHT)
+	jugador.update_animation(Vector2.RIGHT)
+	levantarse.tween_property(jugador, "position", $AlLevantarse.position, 0.27)
+	await levantarse.finished
+	jugador.collision_mask = mascara
+	jugador.set_physics_process(true)
+	jugador.update_animation(Vector2.ZERO)
 	Juego.en_cinematica = false
 
 

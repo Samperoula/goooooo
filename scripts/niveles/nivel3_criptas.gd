@@ -1,15 +1,13 @@
 extends "res://scripts/nivel.gd"
 ## Nivel 3 · Las criptas (3 a. m.) · sigilo.
 ## Cruzar el laberinto sin ser visto y esconder la piedra marcada detrás de una calavera.
-## - Almas en pena (cono de visión) → un turno para hablar o retirarse.
+## - Almas en pena (cono de visión) → combate por turnos o diálogo para calmarlas.
 ## - El Escribano oye los pasos: pasar con Shift (sigilo). Si te oye, el diablo te revive (−25 Alma).
 ## - 3 páginas del contrato (cláusulas para la pelea final).
 ## - Fraile falso (decisión) y oferta 2 del diablo.
 ##
 ## Para cambiar el laberinto, edita MAPA: '#' pared · '.' piso · P inicio · L altar
 ## 1 2 3 páginas · F fraile · E escribano · N nicho (fin) · O oferta del diablo · a b c almas
-
-const Turnos := preload("res://scripts/objetos/turnos_dialogo.gd")
 
 const MAPA := [
 	"########################################",
@@ -64,7 +62,7 @@ func iniciar() -> void:
 		decorar("calaveras", p)
 	for p in m.get("x", []):
 		decorar("cruz", p)
-	if Estado.checkpoint.escena != Juego.escena_actual:
+	if not volviendo_de_batalla and Estado.checkpoint.escena != Juego.escena_actual:
 		jugador.global_position = m["P"][0]
 		jugador.camara.reset_smoothing()
 
@@ -112,9 +110,9 @@ func iniciar() -> void:
 
 	# Almas en pena
 	for id in ["a", "b", "c"]:
-		if Estado.flag("alma_en_paz_" + id) or not m.has(id):
+		if Juego.clave_enemigo("alma_" + id) in Estado.enemigos_derrotados or not m.has(id):
 			continue
-		var v := preload("res://scripts/objetos/vigia.gd").new()
+		var v := preload("res://escenas/objetos/vigia.tscn").instantiate()
 		v.name = "alma_" + id
 		v.position = m[id][0] if m.has(id) else Vector2.ZERO
 		var ruta := PackedVector2Array()
@@ -148,7 +146,7 @@ func iniciar() -> void:
 
 func _entrada() -> void:
 	Juego.en_cinematica = true
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	await Juego.decir([
 		["", "3 de la madrugada. Las criptas del convento."],
 		["", "Se oye una pluma que escribe sin parar… y lamentos."],
@@ -216,20 +214,8 @@ func _on_escribano() -> void:
 	await revivir_en_mapa()
 
 
-func _on_alma_detecta(vigia: Node2D, id: String) -> void:
-	Juego.en_cinematica = true
-	Estado.poner_flag("alma_retroceder", false)
-	Sonido.tocar("descubierto")
-	if not await Turnos.resolver("res://dialogos/alma.json"):
-		return
-	if Estado.flag("alma_retroceder"):
-		await Juego.fade.oscurecer(0.25)
-		volver_al_checkpoint()
-		await Juego.fade.aclarar(0.25)
-	else:
-		Estado.poner_flag("alma_en_paz_" + id)
-		vigia.queue_free()
-	Juego.en_cinematica = false
+func _on_alma_detecta(vigia: Node2D, _id: String) -> void:
+	Juego.iniciar_batalla("alma", Juego.clave_enemigo(vigia.name), jugador.global_position)
 
 
 func _oferta_diablo() -> void:

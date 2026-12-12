@@ -24,19 +24,25 @@ var _destino := 1
 var _espera := 0.0
 var _enfriamiento := 0.0
 var _cono := PackedVector2Array()
-const TEX_ALMA := preload("res://resources/personajes/alma.png")
-const TEX_DIABLO := preload("res://resources/personajes/elegante.png")
+const IDLE_LUCIFER := preload("res://resources/animaciones/lucifer.tres")
+@onready var animacion: AnimatedSprite2D = $Animacion
+var _flotacion := 0.0
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	_inicio = position
 	if puntos.size() > 1:
 		mirando = (puntos[1] - puntos[0]).normalized()
-	z_index = 1
+	if estilo == "diablo":
+		animacion.sprite_frames = IDLE_LUCIFER
+	animacion.orientar(Vector2.ZERO)
 	# El cono y el fantasma brillan aunque el nivel esté oscuro
 	var m := CanvasItemMaterial.new()
 	m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	material = m
+	animacion.material = m
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +50,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if not congelado and Juego.jugador_puede_moverse():
 		_mover(delta)
+	if estilo == "alma":
+		_flotacion += delta
+		animacion.position.y = -10.0 + sin(_flotacion * 3.0) * 2.0
+		animacion.modulate.a = 0.28 if congelado else 0.72 + sin(_flotacion * 5.0) * 0.15
+	else:
+		animacion.orientar(Vector2.ZERO if congelado else mirando)
 	_calcular_cono()
 	queue_redraw()
 	_enfriamiento = maxf(_enfriamiento - delta, 0.0)
@@ -116,11 +128,3 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, alcance, 0, TAU, 24, Color(1, 1, 0, 0.2), 1.0)
 	elif _cono.size() >= 3:
 		draw_colored_polygon(_cono, color_cono)
-	var t := Time.get_ticks_msec() / 300.0
-	if estilo == "alma":
-		var y := sin(t) * 2.0
-		var a := (0.55 + 0.25 * sin(t * 2.3)) if not congelado else 0.2
-		draw_texture(TEX_ALMA, Vector2(-8, -22 + y), Color(1, 1, 1, a))
-	else:
-		draw_rect(Rect2(-7, -1, 14, 2), Color(0, 0, 0, 0.4))
-		draw_texture(TEX_DIABLO, Vector2(-8, -23))

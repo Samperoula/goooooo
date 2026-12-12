@@ -14,6 +14,12 @@ var en_transicion := false
 var en_cinematica := false
 
 
+var enemigo_actual := ""
+var mapa_retorno := ""
+var clave_retorno := ""
+var posicion_retorno: Variant
+
+
 func jugador_puede_moverse() -> bool:
 	return not (bloqueado or en_cinematica or en_transicion)
 
@@ -38,6 +44,10 @@ func limpiar_partida() -> void:
 	escena_actual = ""
 	final_tipo = ""
 	bloqueado = false
+	enemigo_actual = ""
+	mapa_retorno = ""
+	clave_retorno = ""
+	posicion_retorno = null
 	Estado.reiniciar()
 
 
@@ -57,6 +67,48 @@ func cambiar_escena(ruta: String) -> void:
 	contenedor.add_child(escena)
 	await fade.aclarar()
 	en_transicion = false
+
+
+func clave_enemigo(nodo: StringName) -> String:
+	return "%s:%s" % [escena_actual, nodo]
+
+
+func iniciar_batalla(enemigo: String, clave: String, posicion: Vector2) -> void:
+	if not jugador_puede_moverse() or escena_actual == Datos.ESCENA_BATALLA:
+		return
+	enemigo_actual = enemigo
+	mapa_retorno = escena_actual
+	clave_retorno = clave
+	posicion_retorno = posicion
+	en_cinematica = true
+	Sonido.tocar("descubierto")
+	await fade.destello(Color(0.65, 0.08, 0.05), 1)
+	await cambiar_escena(Datos.ESCENA_BATALLA)
+
+
+func terminar_batalla(resultado: String) -> void:
+	if resultado == "victoria":
+		if not clave_retorno in Estado.enemigos_derrotados:
+			Estado.enemigos_derrotados.append(clave_retorno)
+	else:
+		posicion_retorno = null
+	enemigo_actual = ""
+	if not revisar_final():
+		cambiar_escena(mapa_retorno)
+
+
+func consumir_posicion_retorno() -> Variant:
+	var posicion: Variant = posicion_retorno if escena_actual == mapa_retorno else null
+	if escena_actual == mapa_retorno:
+		posicion_retorno = null
+		mapa_retorno = ""
+		clave_retorno = ""
+	return posicion
+
+
+func completar_amanecer() -> void:
+	Estado.poner_flag("amanecer")
+	ir_a_final(Estado.resultado_amanecer())
 
 
 func revisar_final() -> bool:

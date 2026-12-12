@@ -90,11 +90,11 @@ func _ready() -> void:
 	else:
 		Sonido.ambiente("criptas")
 		Sonido.tocar("descubierto", 0.6)
-		get_tree().create_timer(1.0).timeout.connect(func(): _listo = true)
+		get_tree().create_timer(1.0, false).timeout.connect(func(): _listo = true)
 
 
 func _creditos(aviso: Label) -> void:
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(4.0, false).timeout
 	var c := Label.new()
 	c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	c.text = CREDITOS

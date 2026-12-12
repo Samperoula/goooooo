@@ -50,18 +50,18 @@ func _ready() -> void:
 	inicial.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	inicial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inicial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inicial.add_theme_font_size_override("font_size", 23)
+	inicial.add_theme_font_size_override("font_size", 18)
 	retrato.add_child(cara)
 	cara.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cara.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cara.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	cara.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	nombre.add_theme_font_size_override("font_size", 15)
+	nombre.add_theme_font_size_override("font_size", 18)
 	nombre.add_theme_color_override("font_color", Color(0.95, 0.77, 0.46))
 	panel.add_child(nombre)
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	texto.add_theme_font_size_override("font_size", 16)
+	texto.add_theme_font_size_override("font_size", 18)
 	panel.add_child(texto)
 
 	opciones_caja.add_theme_constant_override("separation", 1)
@@ -69,7 +69,7 @@ func _ready() -> void:
 
 	indicador.text = "E  »"
 	indicador.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	indicador.add_theme_font_size_override("font_size", 13)
+	indicador.add_theme_font_size_override("font_size", 18)
 	indicador.add_theme_color_override("font_color", Color(0.8, 0.7, 0.52))
 	panel.add_child(indicador)
 
@@ -93,7 +93,7 @@ func preguntar(quien: String, contenido: String, opciones: Array) -> int:
 		boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		boton.focus_mode = Control.FOCUS_NONE
 		boton.flat = true
-		boton.add_theme_font_size_override("font_size", 15)
+		boton.add_theme_font_size_override("font_size", 18)
 		boton.mouse_entered.connect(_seleccionar.bind(i))
 		boton.pressed.connect(_elegir.bind(i))
 		opciones_caja.add_child(boton)

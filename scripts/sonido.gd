@@ -4,7 +4,7 @@ extends Node
 ##    (quena, rondador, charango, bombo legüero; escalas andinas pentatónicas).
 ##  - Los efectos se generan aquí mismo por código.
 ## ARCHIVOS: si existe un archivo para un nombre, se usa ese en lugar del generado.
-##   Sonido.tocar("campana")        efectos
+##   Sonido.tocar("golpe")        efectos
 ##   Sonido.ambiente("criptas")   fondo en bucle ("" para silencio)
 
 const MEZCLA := 16000
@@ -14,6 +14,7 @@ const ARCHIVOS := {
 	"amb_cueva": "res://sonidos/musica/cueva.ogg",
 	"amb_criptas": "res://sonidos/musica/criptas.ogg",
 	"amb_atrio": "res://sonidos/musica/atrio.ogg",
+	"amb_batalla": "res://sonidos/musica/batalla.ogg",
 	"amb_lucifer": "res://sonidos/musica/lucifer.ogg",
 	"amb_amanecer": "res://sonidos/musica/amanecer.ogg",
 }
@@ -66,6 +67,14 @@ func ambiente(nombre: String) -> void:
 	_amb.play()
 
 
+func pausar(pausa: bool) -> void:
+	if _amb.playing:
+		_amb.stream_paused = pausa
+	for efecto in _sfx:
+		if efecto.playing:
+			efecto.stream_paused = pausa
+
+
 # ---------------- Síntesis ----------------
 
 func _stream(nombre: String) -> AudioStream:
@@ -90,6 +99,12 @@ func _generar(nombre: String) -> AudioStreamWAV:
 			d = _tono(880.0, 0.025, 0.12, "cuadrada")
 		"seleccion":
 			d = _tono(660.0, 0.04, 0.15, "cuadrada")
+		"golpe":
+			d = _ruido(0.18, 0.6, 0.15)
+			_mezclar(d, _tono(90.0, 0.18, 0.6, "seno", 6.0))
+		"dano":
+			d = _tono(70.0, 0.3, 0.8, "seno", 5.0)
+			_mezclar(d, _ruido(0.25, 0.4, 0.3))
 		"campana":
 			d = _campana(196.0, 3.0)
 		"altar":
@@ -136,6 +151,9 @@ func _generar(nombre: String) -> AudioStreamWAV:
 			bucle = true
 			d = _ruido(4.0, 0.15, 0.03, true, true)
 			_mezclar(d, _dron(73.0, 4.0, 0.12))
+		"amb_batalla":
+			bucle = true
+			d = _pulso(65.0, 4.0, 2.0, 0.45)
 		"amb_lucifer":
 			bucle = true
 			d = _pulso(49.0, 4.0, 3.0, 0.55)

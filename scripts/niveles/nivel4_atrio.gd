@@ -3,11 +3,9 @@ extends "res://scripts/nivel.gd"
 ## Parte A: el diablo busca entre las columnas con su mirada roja (si te ve: −40 Vida).
 ##          Hay que acercarse al hueco sin ser visto y sacar la piedra falsa.
 ##          Oferta 3: "Dime dónde está la piedra" (aceptar = Condenación).
-## Parte B: seis turnos de conversación con Lucifer hasta el amanecer.
+## Parte B: combate por turnos durante seis campanadas.
 ##
 ## MAPA: '#' pared · 'o' columna · P inicio · L altar · H hueco · D diablo (inicio de ruta)
-
-const Turnos := preload("res://scripts/objetos/turnos_dialogo.gd")
 
 const MAPA := [
 	"########################################",
@@ -48,7 +46,7 @@ func iniciar() -> void:
 		decorar("vela", p)
 	for p in m.get("x", []):
 		decorar("cruz", p)
-	if Estado.checkpoint.escena != Juego.escena_actual:
+	if not volviendo_de_batalla and Estado.checkpoint.escena != Juego.escena_actual:
 		jugador.global_position = m["P"][0]
 		jugador.camara.reset_smoothing()
 	if has_node("Inicio") == false:
@@ -87,7 +85,7 @@ func iniciar() -> void:
 	add_child(hueco)
 
 	# El diablo y su mirada
-	diablo = preload("res://scripts/objetos/vigia.gd").new()
+	diablo = preload("res://escenas/objetos/vigia.tscn").instantiate()
 	diablo.estilo = "diablo"
 	diablo.position = m["D"][0]
 	var ruta := PackedVector2Array()
@@ -113,7 +111,7 @@ func _entrada() -> void:
 	Juego.en_cinematica = true
 	diablo.congelado = true
 	Sonido.tocar("campana")
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	await Juego.decir([
 		["", "Amanece. Suenan las campanas de San Francisco."],
 		["Cantuña", "Inti ya casi sale… (el sol)"],
@@ -144,7 +142,6 @@ func _on_visto(_v: Node2D) -> void:
 	await Juego.fade.destello(Color(1, 0.1, 0.05), 2)
 	var r := Estado.danar(DANO_MIRADA)
 	await Juego.decir([["Diablo", "¡TE VEO, CANTUÑA!"], ["", "Su mirada te quema. (−%d Vida)" % DANO_MIRADA]])
-	Juego.en_cinematica = false
 	if r == "revive":
 		await revivir_en_mapa()
 		return
@@ -153,6 +150,7 @@ func _on_visto(_v: Node2D) -> void:
 	await Juego.fade.oscurecer(0.3)
 	volver_al_checkpoint()
 	await Juego.fade.aclarar(0.3)
+	Juego.en_cinematica = false
 
 
 func _on_hueco(_id: String) -> void:
@@ -184,16 +182,5 @@ func _on_hueco(_id: String) -> void:
 		["Cantuña", "Nunca. Shuk rumi illanmi. (Falta una piedra.) Y así se quedará."],
 		["Diablo", "Entonces… basta de juegos."],
 	])
-	await _campanadas()
-
-
-func _campanadas() -> void:
-	Sonido.ambiente("lucifer")
-	if not await Turnos.resolver("res://dialogos/campanadas.json"):
-		return
-	await Juego.decir([
-		["", "El primer rayo del sol cae sobre el atrio. Aún falta una piedra."],
-		["Lucifer", "El plazo se cumplió. La obra, no."],
-	])
-	var verdad := Estado.flag("obrero_ayudado") and Estado.flag("fraile_desenmascarado")
-	Juego.ir_a_final("verdad_oculta" if verdad else "salvacion")
+	Juego.en_cinematica = false
+	Juego.iniciar_batalla("lucifer", Juego.clave_enemigo("Lucifer"), jugador.global_position)

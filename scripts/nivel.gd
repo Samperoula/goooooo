@@ -10,10 +10,16 @@ var muestra_hud := true
 
 @onready var jugador: CharacterBody2D = $Jugador
 
+var volviendo_de_batalla := false
+
 func _ready() -> void:
 	jugador.poner_limites_camara(limites)
 	jugador.luz.enabled = oscuro
-	if Estado.checkpoint.escena == Juego.escena_actual:
+	var retorno: Variant = Juego.consumir_posicion_retorno()
+	if retorno is Vector2:
+		volviendo_de_batalla = true
+		jugador.global_position = retorno
+	elif Estado.checkpoint.escena == Juego.escena_actual:
 		jugador.global_position = Estado.checkpoint.pos
 	elif has_node("Inicio"):
 		jugador.global_position = $Inicio.global_position
@@ -65,22 +71,6 @@ func revivir_en_mapa() -> bool:
 	await Juego.fade.aclarar(0.3)
 	Juego.en_cinematica = false
 	return Juego.revisar_final()
-
-
-## Reacción de los vigías de la cantera al descubrir a Cantuña.
-func advertencia_cantera() -> void:
-	if not Juego.jugador_puede_moverse():
-		return
-	Juego.en_cinematica = true
-	Sonido.tocar("descubierto")
-	Estado.sospecha += 8
-	await Juego.decir([["", "Te descubren. Vuelves al último punto seguro. (+8 Sospecha)"]])
-	if Juego.revisar_final():
-		return
-	await Juego.fade.oscurecer(0.25)
-	volver_al_checkpoint()
-	await Juego.fade.aclarar(0.25)
-	Juego.en_cinematica = false
 
 
 func crear_item(textura: Texture2D = preload("res://resources/item.png")) -> Sprite2D:

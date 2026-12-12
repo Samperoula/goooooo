@@ -149,7 +149,7 @@ func _process(_delta: float) -> void:
 			if orden == [0, 1, 2, 3]:
 				_activo = false
 				_dibujar()
-				await get_tree().create_timer(0.6).timeout
+				await get_tree().create_timer(0.6, false).timeout
 				resuelto.emit()
 				queue_free()
 				return

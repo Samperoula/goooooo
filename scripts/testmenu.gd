@@ -10,13 +10,15 @@ extends Control
 @onready var estatica: AudioStreamPlayer = $Estatica
 
 var encendida := false
-var iniciando := false
+var iniciada := false
+var _apertura_actual := 0.0
+var _inicio_pausa := 0
 
 
 func _ready() -> void:
 	Juego.registrar(viewport.get_node("Escena"), viewport.get_node("HUD"),
 		viewport.get_node("Dialogo"), viewport.get_node("Fade"))
-	Juego.reinicio_solicitado.connect(_on_tv_button_pressed)
+	Juego.reinicio_solicitado.connect(_iniciar_partida)
 	boton.pressed.connect(_on_tv_button_pressed)
 	$Volumen.pressed.connect(_cambiar_volumen)
 	$Formato.pressed.connect(_pantalla_completa)
@@ -27,32 +29,46 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pantalla_completa"):
 		get_viewport().set_input_as_handled()
 		_pantalla_completa()
-	elif not encendida and event.is_action_pressed("aceptar"):
+	elif not iniciada and event.is_action_pressed("aceptar") and not event.is_echo():
 		get_viewport().set_input_as_handled()
 		_on_tv_button_pressed()
 
 
 func _on_tv_button_pressed() -> void:
-	if iniciando or not Juego.jugador_puede_moverse():
+	if not iniciada:
+		iniciada = true
+		encendida = true
+		_iniciar_partida()
 		return
-	iniciando = true
-	boton.release_focus()
-	boton.disabled = true
+
+	encendida = not encendida
+	get_tree().paused = not encendida
+	Sonido.pausar(not encendida)
+	if estatica.playing:
+		estatica.stream_paused = not encendida
+	$LED.visible = encendida
+	boton.tooltip_text = "Apagar TV" if encendida else "Encender TV"
+	tubo.set_shader_parameter("encendido", _apertura_actual if encendida else 0.0)
+	if encendida:
+		Estado.tiempo_inicio += Time.get_ticks_msec() - _inicio_pausa
+	else:
+		_inicio_pausa = Time.get_ticks_msec()
+
+
+func _iniciar_partida() -> void:
+	$LED.show()
+	boton.tooltip_text = "Apagar TV"
 	Juego.en_cinematica = true
 	Juego.limpiar_partida()
-	encendida = true
-	$LED.show()
-	boton.tooltip_text = "Reiniciar partida"
-
 	prologo.show()
 	texto.modulate.a = 0.0
-	tubo.set_shader_parameter("encendido", 0.0)
+	_apertura(0.0)
 	tubo.set_shader_parameter("estatica", 1.0)
 	Sonido.tocar("encendido")
 	estatica.volume_db = -12.0
 	estatica.play()
 
-	var encendido := create_tween()
+	var encendido := get_tree().create_tween().bind_node(viewport)
 	encendido.tween_method(_apertura, 0.0, 0.27, 0.16)
 	encendido.tween_method(_apertura, 0.27, 1.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	encendido.tween_interval(1.9)
@@ -61,7 +77,7 @@ func _on_tv_button_pressed() -> void:
 	await encendido.finished
 	estatica.stop()
 
-	var relato := create_tween()
+	var relato := get_tree().create_tween().bind_node(viewport)
 	relato.tween_property(texto, "modulate:a", 1.0, 0.55)
 	relato.tween_interval(4.2)
 	relato.tween_property(texto, "modulate:a", 0.0, 0.85)
@@ -72,16 +88,11 @@ func _on_tv_button_pressed() -> void:
 	prologo.hide()
 	Juego.en_cinematica = false
 	await Juego.cambiar_escena(Datos.NIVEL_1)
-	iniciando = false
-	boton.disabled = false
-	boton.texture_normal = preload("res://resources/derivados/boton_reinicio_normal.png")
-	boton.texture_pressed = preload("res://resources/derivados/boton_reinicio_pressed.png")
-	boton.texture_hover = preload("res://resources/derivados/boton_reinicio_hover.png")
-	$tv_button/Reiniciar.show()
 
 
 func _apertura(valor: float) -> void:
-	tubo.set_shader_parameter("encendido", valor)
+	_apertura_actual = valor
+	tubo.set_shader_parameter("encendido", valor if encendida else 0.0)
 
 
 func _ruido(valor: float) -> void:

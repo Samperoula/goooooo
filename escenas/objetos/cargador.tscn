@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/enemigo_mapa.gd" id="1_patrulla"]
+[ext_resource type="Script" path="res://scripts/objetos/animacion_enemigo.gd" id="2_sprite"]
+[ext_resource type="SpriteFrames" path="res://resources/animaciones/cargador.tres" id="3_frames"]
+
+[sub_resource type="RectangleShape2D" id="Contacto"]
+size = Vector2(14, 14)
+
+[node name="Cargador" type="Area2D" groups=["cargadores"]]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_patrulla")
+
+[node name="Contacto" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("Contacto")
+
+[node name="Animacion" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+script = ExtResource("2_sprite")
+
+[connection signal="body_entered" from="." to="." method="_al_tocar"]

@@ -3,9 +3,9 @@ render_mode unshaded;
 
 uniform float encendido : hint_range(0.0, 1.0) = 0.0;
 uniform float estatica : hint_range(0.0, 1.0) = 0.0;
-uniform float fuerza_lineas : hint_range(0.0, 0.4) = 0.065;
-uniform float curvatura : hint_range(0.0, 0.10) = 0.022;
-uniform float vineta : hint_range(0.0, 0.5) = 0.23;
+uniform float curvatura : hint_range(0.0, 0.12) = 0.026;
+uniform float mascara_fosforo : hint_range(0.0, 0.35) = 0.095;
+uniform float fuerza_barrido : hint_range(0.0, 0.3) = 0.10;
 
 float grano(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
@@ -14,30 +14,43 @@ float grano(vec2 p) {
 }
 
 void fragment() {
+	// La muestra usa las coordenadas originales. La curvatura solo interviene en la máscara.
+	vec3 juego = texture(TEXTURE, UV).rgb;
+	vec2 punto = floor(UV / TEXTURE_PIXEL_SIZE);
 	vec2 centro = UV * 2.0 - 1.0;
 	vec2 tubo = centro * (1.0 + curvatura * dot(centro, centro));
-	vec2 uv_tubo = tubo * 0.5 + 0.5;
-	vec2 px = floor(uv_tubo / TEXTURE_PIXEL_SIZE);
-	vec3 juego = texture(TEXTURE, clamp(uv_tubo, vec2(0.0), vec2(1.0))).rgb;
 
-	float pulso = floor(TIME * 36.0);
-	vec2 semilla = vec2(pulso * 37.61, pulso * 61.37);
-	float fino = grano(floor(px / vec2(2.0, 2.0)) + semilla);
-	float grueso = grano(floor(px / vec2(6.0, 3.0)) + semilla.yx * 0.57);
-	float interferencia = grano(vec2(floor(px.y / 2.0), pulso * 1.47));
-	float banda = exp(-abs(fract(uv_tubo.y + TIME * 0.28) - 0.24) * 22.0);
-	float brillo_nieve = fino * 0.51 + grueso * 0.24 + interferencia * 0.15 + banda * 0.12;
-	vec3 nieve = vec3(brillo_nieve) * vec3(0.98, 1.04, 1.08);
-	vec3 color_tubo = mix(juego, nieve, estatica);
-	color_tubo *= 1.0 - mod(px.y, 2.0) * fuerza_lineas;
-	color_tubo *= 1.0 - smoothstep(0.35, 1.4, length(centro)) * vineta;
+	float luminosidad = dot(juego, vec3(0.2126, 0.7152, 0.0722));
+	vec3 haz = juego * (1.0 + luminosidad * 0.09);
+	haz = pow(max(haz, vec3(0.0)), vec3(1.04, 1.015, 0.99));
+	haz *= vec3(0.99, 1.025, 1.04);
 
-	float ancho = mix(0.007, 1.04, smoothstep(0.0, 0.27, encendido));
-	float alto = mix(0.006, 1.04, smoothstep(0.25, 1.0, encendido));
-	float apertura_x = 1.0 - smoothstep(ancho - 0.005, ancho + 0.005, abs(centro.x));
-	float apertura_y = 1.0 - smoothstep(alto - 0.005, alto + 0.005, abs(centro.y));
-	float destello = (1.0 - smoothstep(0.25, 0.66, encendido)) * 0.42;
-	float mascara = apertura_x * apertura_y * smoothstep(0.0, 0.035, encendido);
-	mascara *= step(max(abs(tubo.x), abs(tubo.y)), 1.0);
-	COLOR = vec4(clamp(color_tubo + vec3(destello), 0.0, 1.0) * mascara, 1.0);
+	float fase = mod(punto.x + mod(punto.y, 2.0), 3.0);
+	vec3 fosforo = 1.0 - mascara_fosforo * (vec3(1.0) - vec3(
+		1.0 - step(0.5, fase),
+		step(0.5, fase) * (1.0 - step(1.5, fase)),
+		step(1.5, fase)
+	));
+	float alterna = mod(punto.y, 2.0);
+	float barrido = 1.0 - alterna * fuerza_barrido * (1.0 - luminosidad * 0.65);
+
+	float fotograma = floor(TIME * 36.0);
+	vec2 semilla = vec2(fotograma * 37.61, fotograma * 61.37);
+	float fino = grano(punto + semilla);
+	float grueso = grano(floor(punto / vec2(5.0, 2.0)) + semilla.yx * 0.57);
+	float franja = grano(vec2(punto.y, fotograma * 1.47));
+	float barrido_ruido = exp(-abs(fract(UV.y + fotograma / 131.0) - 0.24) * 24.0);
+	vec3 nieve = vec3(fino * 0.61 + grueso * 0.19 + franja * 0.13 + barrido_ruido * 0.12);
+	nieve *= vec3(0.94, 1.02, 1.10);
+
+	vec3 imagen = mix(haz, nieve, estatica) * fosforo * barrido;
+	imagen *= 1.0 - smoothstep(0.35, 1.45, length(centro)) * 0.18;
+
+	float ancho = mix(0.007, 1.03, smoothstep(0.0, 0.27, encendido));
+	float alto = mix(0.007, 1.03, smoothstep(0.24, 1.0, encendido));
+	float mascara = step(abs(tubo.x), 1.0) * step(abs(tubo.y), 1.0);
+	mascara *= step(abs(centro.x), ancho) * step(abs(centro.y), alto);
+	mascara *= smoothstep(0.0, 0.037, encendido);
+	float destello = (1.0 - smoothstep(0.24, 0.67, encendido)) * 0.40;
+	COLOR = vec4(clamp(imagen + vec3(destello), 0.0, 1.0) * mascara, 1.0);
 }

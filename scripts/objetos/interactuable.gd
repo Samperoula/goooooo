@@ -16,7 +16,9 @@ const DialogoDatos := preload("res://scripts/objetos/dialogo_datos.gd")
 @export_multiline var lineas: PackedStringArray = []
 @export var activo := true
 
-var _marca: Label
+const INDICADOR := preload("res://escenas/objetos/indicador_interaccion.tscn")
+
+var _marca: Node2D
 
 
 func _ready() -> void:
@@ -32,16 +34,9 @@ func _ready() -> void:
 	col.shape = forma
 	add_child(col)
 
-	_marca = Label.new()
-	_marca.text = "e"
-	_marca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_marca.add_theme_font_size_override("font_size", 9)
-	_marca.add_theme_color_override("font_color", Color(1, 0.87, 0.48))
-	_marca.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03))
-	_marca.add_theme_constant_override("outline_size", 4)
-	_marca.position = Vector2(-_marca.get_minimum_size().x * 0.5, -radio - 9)
+	_marca = INDICADOR.instantiate()
+	_marca.position = Vector2(-6, -roundf(radio) - 11)
 	_marca.hide()
-	_marca.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_marca)
 
 
