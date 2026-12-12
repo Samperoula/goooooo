@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/niveles/nivel2_cantera.gd" id="1_n"]
+[ext_resource type="PackedScene" path="res://escenas/player.tscn" id="2_p"]
+[ext_resource type="Texture2D" path="res://resources/tilefloor.png" id="3_t"]
+[ext_resource type="Script" path="res://scripts/objetos/pared.gd" id="4_w"]
+[ext_resource type="Script" path="res://scripts/objetos/interactuable.gd" id="5_i"]
+[ext_resource type="Script" path="res://scripts/objetos/figura.gd" id="6_f"]
+[ext_resource type="Script" path="res://scripts/objetos/puerta.gd" id="7_d"]
+[ext_resource type="Script" path="res://scripts/objetos/enemigo_mapa.gd" id="8_e"]
+[ext_resource type="Script" path="res://scripts/objetos/altar.gd" id="9_a"]
+[ext_resource type="Texture2D" path="res://resources/personajes/obrero.png" id="20_tx"]
+[ext_resource type="Texture2D" path="res://resources/derivados/capataz.png" id="21_tx"]
+
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/escaleras.png" id="22_tx"]
+[ext_resource type="Texture2D" path="res://resources/item.png" id="23_tx"]
+
+[sub_resource type="Gradient" id="g"]
+colors = PackedColorArray(1, 0.75, 0.4, 1, 1, 0.5, 0.2, 0)
+
+[sub_resource type="GradientTexture2D" id="luz"]
+gradient = SubResource("g")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Nivel2Cantera" type="Node2D"]
+script = ExtResource("1_n")
+limites = Rect2(0, 0, 800, 180)
+oscuro = true
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.1, 0.08, 0.1, 1)
+
+[node name="Piso" type="TextureRect" parent="."]
+self_modulate = Color(0.55, 0.5, 0.45, 1)
+offset_right = 800.0
+offset_bottom = 180.0
+texture = ExtResource("3_t")
+stretch_mode = 1
+
+[node name="Paredes" type="Node2D" parent="."]
+
+[node name="Techo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(0, 0)
+script = ExtResource("4_w")
+tamano = Vector2(800, 40)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 30.0
+
+[node name="Suelo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(0, 168)
+script = ExtResource("4_w")
+tamano = Vector2(800, 12)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="Izquierda" type="StaticBody2D" parent="Paredes"]
+position = Vector2(0, 0)
+script = ExtResource("4_w")
+tamano = Vector2(8, 180)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="DerechaArriba" type="StaticBody2D" parent="Paredes"]
+position = Vector2(632, 0)
+script = ExtResource("4_w")
+tamano = Vector2(8, 56)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="DerechaAbajo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(632, 104)
+script = ExtResource("4_w")
+tamano = Vector2(8, 76)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="ArenaDerecha" type="StaticBody2D" parent="Paredes"]
+position = Vector2(792, 0)
+script = ExtResource("4_w")
+tamano = Vector2(8, 70)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="ArenaDerecha2" type="StaticBody2D" parent="Paredes"]
+position = Vector2(792, 110)
+script = ExtResource("4_w")
+tamano = Vector2(8, 70)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+
+[node name="FinEscalera" type="StaticBody2D" parent="Paredes"]
+position = Vector2(804, 70)
+script = ExtResource("4_w")
+tamano = Vector2(8, 48)
+color = Color(0.26, 0.17, 0.1, 1)
+cara_frontal = 0.0
+dibujar = false
+
+[node name="Obstaculos" type="Node2D" parent="."]
+
+[node name="Columna1" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(150, 40)
+script = ExtResource("4_w")
+tamano = Vector2(14, 48)
+color = Color(0.33, 0.3, 0.28, 1)
+cara_frontal = 10.0
+
+[node name="Columna1b" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(150, 132)
+script = ExtResource("4_w")
+tamano = Vector2(14, 36)
+color = Color(0.33, 0.3, 0.28, 1)
+cara_frontal = 10.0
+
+[node name="Andamio1" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(300, 40)
+script = ExtResource("4_w")
+tamano = Vector2(12, 36)
+color = Color(0.4, 0.27, 0.14, 1)
+cara_frontal = 8.0
+
+[node name="Andamio1b" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(300, 124)
+script = ExtResource("4_w")
+tamano = Vector2(12, 44)
+color = Color(0.4, 0.27, 0.14, 1)
+cara_frontal = 8.0
+
+[node name="Roca1" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(470, 84)
+script = ExtResource("4_w")
+tamano = Vector2(24, 28)
+color = Color(0.33, 0.3, 0.28, 1)
+cara_frontal = 10.0
+
+[node name="PiedraObrero" type="StaticBody2D" parent="Obstaculos"]
+position = Vector2(376, 60)
+script = ExtResource("4_w")
+tamano = Vector2(16, 12)
+color = Color(0.33, 0.3, 0.28, 1)
+cara_frontal = 6.0
+
+[node name="Antorcha1" type="PointLight2D" parent="."]
+position = Vector2(96, 44)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.9
+texture = SubResource("luz")
+texture_scale = 1.8
+
+[node name="Fuego" type="ColorRect" parent="Antorcha1"]
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = -2.0
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="Antorcha2" type="PointLight2D" parent="."]
+position = Vector2(256, 44)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.9
+texture = SubResource("luz")
+texture_scale = 1.8
+
+[node name="Fuego" type="ColorRect" parent="Antorcha2"]
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = -2.0
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="Antorcha3" type="PointLight2D" parent="."]
+position = Vector2(416, 44)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.9
+texture = SubResource("luz")
+texture_scale = 1.8
+
+[node name="Fuego" type="ColorRect" parent="Antorcha3"]
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = -2.0
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="Antorcha4" type="PointLight2D" parent="."]
+position = Vector2(590, 44)
+color = Color(1, 0.6, 0.3, 1)
+energy = 0.9
+texture = SubResource("luz")
+texture_scale = 1.8
+
+[node name="Fuego" type="ColorRect" parent="Antorcha4"]
+offset_left = -1.0
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = -2.0
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="Cargador1" type="Area2D" parent="."]
+position = Vector2(220, 56)
+script = ExtResource("8_e")
+recorrido = Vector2(0, 100)
+velocidad = 35.0
+
+[node name="Cargador2" type="Area2D" parent="."]
+position = Vector2(530, 158)
+script = ExtResource("8_e")
+recorrido = Vector2(0, -110)
+velocidad = 42.0
+
+[node name="Obrero" type="Node2D" parent="."]
+position = Vector2(370, 78)
+script = ExtResource("6_f")
+textura = ExtResource("20_tx")
+color_cuerpo = Color(0.55, 0.48, 0.4, 1)
+
+[node name="PiedraEncima" type="Sprite2D" parent="Obrero"]
+position = Vector2(0, -5)
+texture = ExtResource("23_tx")
+
+[node name="Hablar" type="Area2D" parent="Obrero"]
+position = Vector2(0, -6)
+script = ExtResource("5_i")
+id = "obrero"
+radio = 20.0
+
+[node name="Altar1" type="Area2D" parent="."]
+position = Vector2(440, 60)
+script = ExtResource("9_a")
+id = "altar1"
+radio = 18.0
+
+[node name="Escalera" type="Area2D" parent="."]
+position = Vector2(790, 70)
+script = ExtResource("7_d")
+destino = "res://escenas/niveles/nivel3_criptas.tscn"
+requiere_flag = "piedra_marcada"
+dialogo_archivo = "res://dialogos/umbral_cripta.json"
+mensaje_cerrada = "Primero necesito la piedra marcada."
+tamano = Vector2(10, 40)
+
+[node name="Peldaños" type="Sprite2D" parent="Escalera"]
+position = Vector2(-12, 20)
+rotation = 1.5707964
+texture = ExtResource("22_tx")
+
+[node name="Capataz" type="Node2D" parent="."]
+position = Vector2(740, 120)
+script = ExtResource("6_f")
+textura = ExtResource("21_tx")
+color_cuerpo = Color(0.5, 0.06, 0.05, 1)
+color_ojos = Color(1, 0.85, 0.1, 1)
+alto = 30.0
+ancho = 18.0
+
+[node name="Piedras" type="Node2D" parent="."]
+
+[node name="Cuerda1" type="ColorRect" parent="Piedras"]
+offset_left = 689.0
+offset_top = 40.0
+offset_right = 690.0
+offset_bottom = 70.0
+color = Color(0.6, 0.5, 0.35, 1)
+
+[node name="Piedra1" type="Sprite2D" parent="Piedras"]
+position = Vector2(689, 76)
+texture = ExtResource("23_tx")
+
+[node name="Cuerda2" type="ColorRect" parent="Piedras"]
+offset_left = 729.0
+offset_top = 40.0
+offset_right = 730.0
+offset_bottom = 64.0
+color = Color(0.6, 0.5, 0.35, 1)
+
+[node name="Piedra2" type="Sprite2D" parent="Piedras"]
+position = Vector2(729, 70)
+texture = ExtResource("23_tx")
+
+[node name="Cuerda3" type="ColorRect" parent="Piedras"]
+offset_left = 769.0
+offset_top = 40.0
+offset_right = 770.0
+offset_bottom = 74.0
+color = Color(0.6, 0.5, 0.35, 1)
+
+[node name="Piedra3" type="Sprite2D" parent="Piedras"]
+position = Vector2(769, 80)
+texture = ExtResource("23_tx")
+
+[node name="Antorcha5" type="PointLight2D" parent="."]
+position = Vector2(720, 44)
+color = Color(1, 0.5, 0.25, 1)
+energy = 1.0
+texture = SubResource("luz")
+texture_scale = 2.2
+
+[node name="Inicio" type="Marker2D" parent="."]
+position = Vector2(28, 110)
+
+[node name="Jugador" parent="." instance=ExtResource("2_p")]
+position = Vector2(28, 110)

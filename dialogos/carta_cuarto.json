@@ -1,0 +1,30 @@
+{
+  "variantes": [
+    {
+      "cuando": {
+        "flags": {
+          "carta_leida": false
+        }
+      },
+      "lineas": [
+        {
+          "hablante": "Carta",
+          "texto": "Cantuña, ven al atrio de San Francisco al amanecer."
+        },
+        {
+          "hablante": "Carta",
+          "texto": "Trae los planos de la obra. El plazo termina con el primer rayo del sol."
+        }
+      ],
+      "al_cerrar": "carta_leida"
+    },
+    {
+      "lineas": [
+        {
+          "hablante": "Cantuña",
+          "texto": "Ya leí esta carta. El plazo termina al amanecer."
+        }
+      ]
+    }
+  ]
+}

@@ -1,102 +1,79 @@
 extends CharacterBody2D
 
-@export_range(1.0, 200.0) var velocidad: float = 42.0
-@export_range(1.0, 40.0) var distancia_ataque: float = 18.0
-@export_range(1, 200) var vida_maxima: int = 50
-@export var lateral_mira_a_izquierda: bool = false
+const FACTOR_SIGILO := 0.4
+const RUIDO_MINIMO := 45.0
+
+@export var max_speed: float = 100.0
+@export var acceleration: float = 1500.0
+@export var friction: float = 4000.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var ataque: AtaqueCuerpoACuerpo = $Ataque
-@onready var color_base: Color = sprite.modulate
-@onready var vida: int = vida_maxima
+@onready var interactor: Area2D = get_node_or_null("Interactor")
+@onready var camara: Camera2D = $Camera2D
+@onready var luz: PointLight2D = $Luz
 
-var jugador: CharacterBody2D
+var facing_direction := Vector2.DOWN
 
 
 func _ready() -> void:
+	add_to_group("jugador")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	_detenerse()
+	sprite.play("idle")
+	update_interactor()
 
 
 func _physics_process(delta: float) -> void:
-	if not EstadoJugador.partida_activa():
-		ataque.cancelar()
-		_detenerse()
-		return
-
-	if ataque.esta_ocupado():
-		ataque.avanzar(delta)
-		_detenerse()
-		return
-
-	if not is_instance_valid(jugador):
-		_detenerse()
-		return
-
-	var hacia_jugador := jugador.global_position - global_position
-	if hacia_jugador.length_squared() <= distancia_ataque * distancia_ataque:
-		if ataque.sin_pared_hasta(jugador.global_position):
-			ataque.iniciar(_direccion_cardinal(hacia_jugador))
-			_detenerse()
-			return
-
-	velocity = hacia_jugador.normalized() * velocidad
-	move_and_slide()
-
-	var movimiento_real := get_real_velocity()
-	if movimiento_real.length_squared() < 1.0:
-		_detenerse()
+	var direction := Vector2.ZERO
+	if Juego.jugador_puede_moverse():
+		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if direction != Vector2.ZERO:
+		update_facing_direction(direction)
+		var speed := max_speed * (FACTOR_SIGILO if Input.is_action_pressed("sigilo") else 1.0)
+		velocity = velocity.move_toward(direction * speed, acceleration * delta)
 	else:
-		_animar_movimiento(_direccion_cardinal(movimiento_real))
+		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+	move_and_slide()
+	update_animation(direction)
 
 
-func recibir_golpe(cantidad: int) -> void:
-	if cantidad <= 0 or vida == 0:
-		return
-
-	vida = maxi(vida - cantidad, 0)
-	if vida == 0:
-		ataque.cancelar()
-		queue_free()
+func update_facing_direction(direction: Vector2) -> void:
+	if absf(direction.x) > absf(direction.y):
+		facing_direction = Vector2.RIGHT if direction.x > 0.0 else Vector2.LEFT
+	else:
+		facing_direction = Vector2.DOWN if direction.y > 0.0 else Vector2.UP
+	update_interactor()
 
 
-func _on_detection_area_body_entered(body: Node2D) -> void:
-	if body is CharacterBody2D or body.is_in_group(&"jugador"):
-		jugador = body as CharacterBody2D
+func update_animation(direction: Vector2) -> void:
+	sprite.flip_h = direction != Vector2.ZERO and facing_direction == Vector2.LEFT
+	if direction == Vector2.ZERO:
+		play_if_available(&"idle")
+	elif facing_direction == Vector2.UP:
+		play_if_available(&"up")
+	elif facing_direction == Vector2.DOWN:
+		play_if_available(&"down")
+	else:
+		play_if_available(&"right")
 
 
-func _on_detection_area_body_exited(body: Node2D) -> void:
-	if body == jugador:
-		jugador = null
+func update_interactor() -> void:
+	if interactor != null:
+		interactor.set_facing_direction(facing_direction)
 
 
-func _direccion_cardinal(direccion: Vector2) -> Vector2:
-	if absf(direccion.x) > absf(direccion.y):
-		return Vector2.LEFT if direccion.x < 0.0 else Vector2.RIGHT
-	return Vector2.UP if direccion.y < 0.0 else Vector2.DOWN
+func play_if_available(animation_name: StringName) -> void:
+	if sprite.sprite_frames.has_animation(animation_name):
+		if sprite.animation != animation_name or not sprite.is_playing():
+			sprite.play(animation_name)
 
 
-func _animar_movimiento(direccion: Vector2) -> void:
-	sprite.modulate = color_base
-	match direccion:
-		Vector2.UP:
-			_reproducir(&"up")
-		Vector2.DOWN:
-			_reproducir(&"down")
-		_:
-			var reflejar := (direccion == Vector2.LEFT) != lateral_mira_a_izquierda
-			_reproducir(&"right", reflejar)
+func haciendo_ruido() -> bool:
+	return velocity.length() > RUIDO_MINIMO
 
 
-func _detenerse() -> void:
-	velocity = Vector2.ZERO
-	sprite.modulate = color_base
-	if ataque.esta_preparando():
-		sprite.modulate = color_base * Color(1.0, 0.55, 0.55)
-	_reproducir(&"idle")
-
-
-func _reproducir(nombre: StringName, reflejar: bool = false) -> void:
-	sprite.flip_h = reflejar
-	if sprite.animation != nombre or not sprite.is_playing():
-		sprite.play(nombre)
+func poner_limites_camara(rect: Rect2) -> void:
+	camara.limit_left = int(rect.position.x)
+	camara.limit_top = int(rect.position.y)
+	camara.limit_right = int(rect.end.x)
+	camara.limit_bottom = int(rect.end.y)
+	camara.reset_smoothing()

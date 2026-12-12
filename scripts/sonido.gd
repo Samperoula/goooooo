@@ -1,0 +1,250 @@
+extends Node
+## Música y efectos. TODO es original y sin derechos de autor de terceros:
+##  - La música (sonidos/musica/*.ogg) la compone y sintetiza herramientas/generar_musica.py
+##    (quena, rondador, charango, bombo legüero; escalas andinas pentatónicas).
+##  - Los efectos se generan aquí mismo por código.
+## ARCHIVOS: si existe un archivo para un nombre, se usa ese en lugar del generado.
+##   Sonido.tocar("campana")        efectos
+##   Sonido.ambiente("criptas")   fondo en bucle ("" para silencio)
+
+const MEZCLA := 16000
+const ARCHIVOS := {
+	"amb_intro": "res://sonidos/musica/intro.ogg",
+	"amb_taller": "res://sonidos/musica/taller.ogg",
+	"amb_cueva": "res://sonidos/musica/cueva.ogg",
+	"amb_criptas": "res://sonidos/musica/criptas.ogg",
+	"amb_atrio": "res://sonidos/musica/atrio.ogg",
+	"amb_lucifer": "res://sonidos/musica/lucifer.ogg",
+	"amb_amanecer": "res://sonidos/musica/amanecer.ogg",
+}
+
+var _cache := {}
+var _sfx: Array[AudioStreamPlayer] = []
+var _amb := AudioStreamPlayer.new()
+var _amb_actual := ""
+var volumen := 2  ## 0 = mudo … 3 = máximo (lo cambia la perilla de la TV)
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_amb)
+	_amb.volume_db = -5
+	for i in 6:
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_sfx.append(p)
+	aplicar_volumen()
+
+
+func aplicar_volumen() -> void:
+	var db: float = [-80.0, -16.0, -8.0, 0.0][volumen]
+	AudioServer.set_bus_volume_db(0, db)
+
+
+func tocar(nombre: String, tono := 1.0) -> void:
+	var s := _stream(nombre)
+	if s == null:
+		return
+	for p in _sfx:
+		if not p.playing:
+			p.stream = s
+			p.pitch_scale = tono
+			p.play()
+			return
+	_sfx[0].stream = s
+	_sfx[0].play()
+
+
+func ambiente(nombre: String) -> void:
+	if nombre == _amb_actual:
+		return
+	_amb_actual = nombre
+	if nombre == "":
+		_amb.stop()
+		return
+	_amb.stream = _stream("amb_" + nombre)
+	_amb.play()
+
+
+# ---------------- Síntesis ----------------
+
+func _stream(nombre: String) -> AudioStream:
+	if _cache.has(nombre):
+		return _cache[nombre]
+	var s: AudioStream = null
+	if ARCHIVOS.has(nombre) and ResourceLoader.exists(ARCHIVOS[nombre]):
+		s = load(ARCHIVOS[nombre])
+		if nombre.begins_with("amb_") and "loop" in s:
+			s.loop = true
+	else:
+		s = _generar(nombre)
+	_cache[nombre] = s
+	return s
+
+
+func _generar(nombre: String) -> AudioStreamWAV:
+	var d := PackedFloat32Array()
+	var bucle := false
+	match nombre:
+		"texto":
+			d = _tono(880.0, 0.025, 0.12, "cuadrada")
+		"seleccion":
+			d = _tono(660.0, 0.04, 0.15, "cuadrada")
+		"campana":
+			d = _campana(196.0, 3.0)
+		"altar":
+			d = _tono(523.0, 0.5, 0.25, "seno", 3.0)
+			_mezclar(d, _desfasar(_tono(659.0, 0.5, 0.2, "seno", 3.0), 0.1))
+			_mezclar(d, _desfasar(_tono(784.0, 0.6, 0.2, "seno", 3.0), 0.2))
+		"descubierto":
+			d = _tono(110.0, 0.7, 0.5, "sierra", 2.0)
+			_mezclar(d, _tono(116.5, 0.7, 0.5, "sierra", 2.0))
+		"susurro":
+			d = _ruido(1.2, 0.35, 0.05, true)
+		"victoria":
+			d = _tono(392.0, 0.25, 0.3, "cuadrada", 4.0)
+			_mezclar(d, _desfasar(_tono(523.0, 0.25, 0.3, "cuadrada", 4.0), 0.15))
+			_mezclar(d, _desfasar(_tono(659.0, 0.5, 0.3, "cuadrada", 3.0), 0.3))
+		"trueno":
+			d = _ruido(1.5, 0.8, 0.02)
+			_mezclar(d, _tono(45.0, 1.5, 0.6, "seno", 1.5))
+		"encendido":
+			d = _tono(15000.0 / 4.0, 0.25, 0.1, "seno", 8.0)
+			_mezclar(d, _ruido(0.4, 0.25, 0.5))
+		"piedra":
+			d = _ruido(0.5, 0.9, 0.05)
+			_mezclar(d, _tono(55.0, 0.5, 0.9, "seno", 3.0))
+		"pagina":
+			d = _ruido(0.2, 0.3, 0.8)
+		"amb_cueva":
+			bucle = true
+			d = _dron(55.0, 4.0, 0.25)
+			for i in 3:
+				_mezclar(d, _desfasar(_tono(1200.0 + i * 300, 0.08, 0.08, "seno", 30.0), 0.7 + i * 1.1))
+		"amb_taller":
+			bucle = true
+			d = _ruido(4.0, 0.06, 0.6, false, true)
+			_mezclar(d, _dron(82.0, 4.0, 0.08))
+		"amb_lluvia":
+			bucle = true
+			d = _ruido(4.0, 0.3, 0.9, false, true)
+		"amb_criptas":
+			bucle = true
+			d = _dron(41.0, 4.0, 0.3)
+			_mezclar(d, _ruido(4.0, 0.08, 0.02, true, true))
+		"amb_atrio":
+			bucle = true
+			d = _ruido(4.0, 0.15, 0.03, true, true)
+			_mezclar(d, _dron(73.0, 4.0, 0.12))
+		"amb_lucifer":
+			bucle = true
+			d = _pulso(49.0, 4.0, 3.0, 0.55)
+			_mezclar(d, _dron(98.0, 4.0, 0.15))
+		_:
+			return null
+	return _a_wav(d, bucle)
+
+
+func _a_wav(d: PackedFloat32Array, bucle: bool) -> AudioStreamWAV:
+	var bytes := PackedByteArray()
+	bytes.resize(d.size() * 2)
+	for i in d.size():
+		bytes.encode_s16(i * 2, int(clampf(d[i], -1.0, 1.0) * 32000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = MEZCLA
+	w.stereo = false
+	w.data = bytes
+	if bucle:
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_end = d.size()
+	return w
+
+
+func _tono(f: float, dur: float, vol: float, forma := "seno", caida := 0.0) -> PackedFloat32Array:
+	var n := int(dur * MEZCLA)
+	var d := PackedFloat32Array()
+	d.resize(n)
+	for i in n:
+		var t := float(i) / MEZCLA
+		var fase := fmod(t * f, 1.0)
+		var v := 0.0
+		match forma:
+			"seno": v = sin(TAU * fase)
+			"cuadrada": v = 1.0 if fase < 0.5 else -1.0
+			"sierra": v = fase * 2.0 - 1.0
+		var env := exp(-caida * t) if caida > 0.0 else 1.0
+		env *= minf(1.0, (n - i) / (MEZCLA * 0.01))  # sin clics al final
+		d[i] = v * vol * env
+	return d
+
+
+func _ruido(dur: float, vol: float, suavizado: float, oleaje := false, bucle := false) -> PackedFloat32Array:
+	var n := int(dur * MEZCLA)
+	var d := PackedFloat32Array()
+	d.resize(n)
+	var prev := 0.0
+	for i in n:
+		var t := float(i) / MEZCLA
+		prev = lerpf(prev, randf_range(-1, 1), suavizado)
+		var env := 1.0
+		if oleaje:
+			env = 0.5 + 0.5 * sin(TAU * t / dur * (2.0 if bucle else 1.0) - PI / 2.0)
+		elif not bucle:
+			env = exp(-3.0 * t / dur)
+		d[i] = prev * vol * env * (3.0 if suavizado < 0.1 else 1.0)
+	return d
+
+
+func _dron(f: float, dur: float, vol: float) -> PackedFloat32Array:
+	var n := int(dur * MEZCLA)
+	var d := PackedFloat32Array()
+	d.resize(n)
+	for i in n:
+		var t := float(i) / MEZCLA
+		var lfo := 0.75 + 0.25 * sin(TAU * t / dur)
+		d[i] = (sin(TAU * f * t) + 0.5 * sin(TAU * f * 1.5 * t) + 0.3 * sin(TAU * f * 2.01 * t)) * vol * 0.5 * lfo
+	return d
+
+
+func _pulso(f: float, dur: float, golpes_por_seg: float, vol: float) -> PackedFloat32Array:
+	var n := int(dur * MEZCLA)
+	var d := PackedFloat32Array()
+	d.resize(n)
+	var periodo := 1.0 / golpes_por_seg
+	for i in n:
+		var t := float(i) / MEZCLA
+		var tl := fmod(t, periodo)
+		d[i] = sin(TAU * f * t) * exp(-8.0 * tl) * vol + sin(TAU * f * 0.5 * t) * 0.08
+	return d
+
+
+func _campana(f: float, dur: float) -> PackedFloat32Array:
+	var d := PackedFloat32Array()
+	var parciales := [[1.0, 0.5], [2.0, 0.3], [2.4, 0.25], [3.0, 0.15], [4.2, 0.1]]
+	for p in parciales:
+		var c := _tono(f * p[0], dur, p[1], "seno", 1.2 + p[0] * 0.5)
+		if d.is_empty():
+			d = c
+		else:
+			_mezclar(d, c)
+	return d
+
+
+func _mezclar(a: PackedFloat32Array, b: PackedFloat32Array) -> void:
+	if b.size() > a.size():
+		var viejo := a.size()
+		a.resize(b.size())
+		for i in range(viejo, a.size()):
+			a[i] = 0.0
+	for i in b.size():
+		a[i] += b[i]
+
+
+func _desfasar(d: PackedFloat32Array, seg: float) -> PackedFloat32Array:
+	var n := int(seg * MEZCLA)
+	var r := PackedFloat32Array()
+	r.resize(n + d.size())
+	for i in d.size():
+		r[n + i] = d[i]
+	return r

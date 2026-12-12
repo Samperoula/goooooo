@@ -1,0 +1,30 @@
+{
+  "variantes": [
+    {
+      "cuando": {
+        "flags": {
+          "carta": false
+        }
+      },
+      "lineas": [
+        {
+          "hablante": "Fraile",
+          "texto": "Los padres franciscanos te recuerdan el trato."
+        },
+        {
+          "hablante": "Fraile",
+          "texto": "Mañana al amanecer vence el plazo. Si el atrio no está terminado… irás a la cárcel."
+        },
+        {
+          "hablante": "Cantuña",
+          "texto": "¿Mañana, taita? ¡Pero si faltan cientos de piedras… rumikuna!"
+        },
+        {
+          "hablante": "Fraile",
+          "texto": "Te dejo la carta del convento. Que Dios te acompañe, hijo."
+        }
+      ],
+      "al_cerrar": "carta"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://resources/Escena/Cuarto Cantuña-Sheet.png" id="1_aup5q"]
+[ext_resource type="Script" path="res://scripts/niveles/nivel1_taller.gd" id="2_n"]
+[ext_resource type="PackedScene" path="res://escenas/player.tscn" id="3_p"]
+[ext_resource type="Script" path="res://scripts/objetos/interactuable.gd" id="4_i"]
+[ext_resource type="Script" path="res://scripts/objetos/figura.gd" id="5_f"]
+[ext_resource type="Texture2D" path="res://resources/personajes/fraile.png" id="6_f"]
+[ext_resource type="Texture2D" path="res://resources/personajes/elegante.png" id="7_d"]
+[ext_resource type="Texture2D" path="res://resources/letter.png" id="8_c"]
+[ext_resource type="Texture2D" path="res://resources/item.png" id="9_i"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g7cfe"]
+texture = ExtResource("1_aup5q")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:0/0 = 0
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12.648218, 8.543095, -15.144577, 5.991262, -15.421949, -0.55474615, -10.595655, -4.2160726, -5.713888, -4.3270216, -0.27737236, -0.72116995, -0.832119, 6.21316, -3.550377, 8.598569, -3.9386997, 14.589831, -4.619007, 16, -11.694931, 16, -12.426319, 14.423407)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.702236, -13.857021, -16, -2.4408875, -16, 0.7625562, -11.813688, 0.7211685, -6.1576853, -0.4992714, -5.214616, -0.61022186, 16, -15.532898, 16, -15.532902, -4.43797, -16, -5.7138863)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+11:0/0 = 0
+12:0/0 = 0
+12:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 13.416904, -16, 13.416904, 14.537621, 13.416904, 16, -16, 16)
+13:0/0 = 0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-13.365635, -13.955296, -9.238014, -16, 11.10527, -16, 13.267357, -13.857019, 16, -10.122503, 16, 6.093157, 14.053577, 8.648354, 13.660465, 16, -14.3484, 16, -14.151848, 8.943182, -16, 6.7810955, -16, -9.631119)
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+17:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-14.350054, -2.8425026, 13.341423, -2.7966561, 13.38727, 15.221142, 12.470333, 16, -13.7998905, 16, -14.395899, 14.991907)
+18:0/0 = 0
+18:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -13.146698, 0.20703506, -13.301974, 0.12939644, 16, -16, 16)
+19:0/0 = 0
+19:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -2.1620884, 16, -2.1620884, 16, 16, -16, 16)
+20:0/0 = 0
+21:0/0 = 0
+21:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -6.2810135, -1.3754044, -6.281013, -1.6087646, 16, -16, 16)
+22:0/0 = 0
+22:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+23:0/0 = 0
+23:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+24:0/0 = 0
+24:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+25:0/0 = 0
+26:0/0 = 0
+27:0/0 = 0
+28:0/0 = 0
+29:0/0 = 0
+30:0/0 = 0
+31:0/0 = 0
+32:0/0 = 0
+33:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_31whb"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_g7cfe")
+
+[node name="Nivel1Taller" type="Node2D"]
+script = ExtResource("2_n")
+limites = Rect2(37, -4, 245, 201)
+ambiente = "taller"
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.91, 0.86, 0.81, 1)
+
+[node name="Paredes Suelo" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAAAAAABAAAAAAABAAEAAAAHAAAAAAABAAIAAAAHAAAAAAABAAMAAAAHAAAAAAABAAQAAAAHAAAAAAABAAUAAAAWAAAAAAACAAAAAAACAAAAAAACAAEAAAAIAAAAAAACAAIAAAAPAAAAAAACAAMAAAAPAAAAAAACAAQAAAAPAAAAAAACAAUAAAAXAAAAAAADAAAAAAACAAAAAAADAAEAAAAIAAAAAAADAAIAAAAPAAAAAAADAAMAAAAPAAAAAAADAAQAAAAPAAAAAAADAAUAAAAXAAAAAAAEAAAAAAACAAAAAAAEAAEAAAAIAAAAAAAEAAIAAAAPAAAAAAAEAAMAAAAPAAAAAAAEAAQAAAAPAAAAAAAEAAUAAAAXAAAAAAAFAAAAAAACAAAAAAAFAAEAAAAIAAAAAAAFAAIAAAAPAAAAAAAFAAMAAAAPAAAAAAAFAAQAAAAPAAAAAAAFAAUAAAAXAAAAAAAGAAAAAAACAAAAAAAGAAEAAAAIAAAAAAAGAAIAAAAPAAAAAAAGAAMAAAAPAAAAAAAGAAQAAAAPAAAAAAAGAAUAAAAXAAAAAAAHAAAAAAACAAAAAAAHAAEAAAAIAAAAAAAHAAIAAAAPAAAAAAAHAAMAAAAPAAAAAAAHAAQAAAAPAAAAAAAHAAUAAAAXAAAAAAAIAAAAAAADAAAAAAAIAAEAAAAKAAAAAAAIAAIAAAAKAAAAAAAIAAMAAAAKAAAAAAAIAAQAAAAKAAAAAAAIAAUAAAAYAAAAAAA=")
+tile_set = SubResource("TileSet_31whb")
+rendering_quadrant_size = 32
+
+[node name="Muebles" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAFAAEAAAAEAAAAAAAEAAIAAAAZAAAAAAADAAEAAAAFAAAAAAACAAIAAAAMAAAAAAACAAQAAAANAAAAAAACAAMAAAAVAAAAAAAFAAMAAAARAAAAAAAGAAMAAAATAAAAAAAHAAMAAAASAAAAAAAGAAIAAAAOAAAAAAAHAAEAAAAGAAAAAAA=")
+tile_set = SubResource("TileSet_31whb")
+rendering_quadrant_size = 32
+
+[node name="Inicio" type="Marker2D" parent="."]
+position = Vector2(131, 94)
+
+[node name="Jugador" parent="." instance=ExtResource("3_p")]
+position = Vector2(131, 94)
+
+[node name="Fraile" type="Node2D" parent="."]
+position = Vector2(197, 80)
+script = ExtResource("5_f")
+textura = ExtResource("6_f")
+
+[node name="Hablar" type="Area2D" parent="Fraile"]
+position = Vector2(0, -3)
+script = ExtResource("4_i")
+id = "fraile"
+pista = "Hablar"
+radio = 11.0
+dialogo_archivo = "res://dialogos/fraile.json"
+
+[node name="HombreElegante" type="Node2D" parent="."]
+position = Vector2(109, 109)
+script = ExtResource("5_f")
+textura = ExtResource("7_d")
+
+[node name="Mesa" type="Area2D" parent="."]
+position = Vector2(83, 143)
+script = ExtResource("4_i")
+id = "mesa"
+pista = "Planos"
+radio = 13.0
+
+[node name="Planos" type="Sprite2D" parent="Mesa"]
+position = Vector2(0, -6)
+texture = ExtResource("9_i")
+scale = Vector2(0.65, 0.65)
+
+[node name="Carta" type="Area2D" parent="."]
+position = Vector2(157, 112)
+script = ExtResource("4_i")
+id = "carta"
+pista = "Leer carta"
+radio = 8.0
+dialogo_archivo = "res://dialogos/carta_cuarto.json"
+
+[node name="Sobre" type="Sprite2D" parent="Carta"]
+texture = ExtResource("8_c")
+scale = Vector2(0.75, 0.75)
+
+[node name="Salida" type="Area2D" parent="."]
+position = Vector2(172, 63)
+script = ExtResource("4_i")
+id = "salida"
+pista = "Abrir puerta"
+radio = 11.0
+
+[node name="Cama" type="Area2D" parent="."]
+position = Vector2(80, 82)
+script = ExtResource("4_i")
+pista = "Cama"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: No hay tiempo para dormir.")
+
+[node name="Silla" type="Area2D" parent="."]
+position = Vector2(70, 115)
+script = ExtResource("4_i")
+pista = "Silla"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: Aquí paso las noches trazando los planos.")
+
+[node name="Alacena" type="Area2D" parent="."]
+position = Vector2(176, 124)
+script = ExtResource("4_i")
+pista = "Alacena"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: Ya no queda gran cosa en la alacena.")
+
+[node name="Biblioteca" type="Area2D" parent="."]
+position = Vector2(209, 114)
+script = ExtResource("4_i")
+pista = "Biblioteca"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: Los libros de cuentas del atrio. Ninguna cifra alcanza.")
+
+[node name="Estante" type="Area2D" parent="."]
+position = Vector2(233, 120)
+script = ExtResource("4_i")
+pista = "Estante"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: El estante guarda mis cuadernos viejos.")
+
+[node name="Maceta" type="Area2D" parent="."]
+position = Vector2(104, 61)
+script = ExtResource("4_i")
+pista = "Maceta"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: Todavía queda algo verde en este cuarto.")
+
+[node name="Reloj" type="Area2D" parent="."]
+position = Vector2(232, 61)
+script = ExtResource("4_i")
+pista = "Reloj"
+radio = 11.0
+lineas = PackedStringArray("Cantuña: Cada campanada me acerca al amanecer.")

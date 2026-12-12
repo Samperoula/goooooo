@@ -1,9 +1,7 @@
-[gd_resource type="Theme" format=3 uid="uid://xs47f6vkwpqa"]
+[gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" uid="uid://ug2o5ngwqyvt" path="res://resources/Minecraft_pixel_1px_spacing.otf" id="1_a42ae"]
+[ext_resource type="FontFile" path="res://resources/derivados/Minecraft_pixel_1px_spacing_es.res" id="1_fuente"]
 
 [resource]
-default_font = ExtResource("1_a42ae")
-default_font_size = 9
-Label/colors/font_outline_color = Color(0, 0, 0, 1)
-Label/constants/outline_size = 4
+default_font = ExtResource("1_fuente")
+default_font_size = 16
