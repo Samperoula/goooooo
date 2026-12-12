@@ -17,7 +17,7 @@ const RETRATOS := {
 }
 
 var panel := Panel.new()
-var retrato := ColorRect.new()
+var retrato := ColorRect.new()	
 var inicial := Label.new()
 var cara := TextureRect.new()
 var nombre := Label.new()

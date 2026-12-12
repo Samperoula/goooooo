@@ -101,8 +101,9 @@ offset_right = -52.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.89, 0.87, 0.81, 1)
-theme_override_font_sizes/font_size = 23
-text = "Quito, 1574. Dicen que el atrio de San Francisco no lo construyeron manos humanas…"
+theme_override_font_sizes/font_size = 18
+text = "- Quito, 1574. -
+Dicen que el atrio de San Francisco no lo construyeron manos humanas…"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

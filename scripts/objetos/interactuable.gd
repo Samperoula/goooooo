@@ -33,9 +33,9 @@ func _ready() -> void:
 	add_child(col)
 
 	_marca = Label.new()
-	_marca.text = "E  " + pista
+	_marca.text = "e"
 	_marca.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_marca.add_theme_font_size_override("font_size", 8)
+	_marca.add_theme_font_size_override("font_size", 9)
 	_marca.add_theme_color_override("font_color", Color(1, 0.87, 0.48))
 	_marca.add_theme_color_override("font_outline_color", Color(0.06, 0.04, 0.03))
 	_marca.add_theme_constant_override("outline_size", 3)
