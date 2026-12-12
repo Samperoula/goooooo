@@ -16,7 +16,7 @@ shader = ExtResource("2_crt")
 shader_parameter/encendido = 0.0
 shader_parameter/estatica = 0.0
 shader_parameter/fuerza_lineas = 0.065
-shader_parameter/curvatura = 0.0570000027075
+shader_parameter/curvatura = 0.0010000000475
 shader_parameter/vineta = 0.23
 
 [node name="TestMenu" type="Control" unique_id=17144606]
@@ -106,9 +106,6 @@ text = "Quito, 1574. Dicen que el atrio de San Francisco no lo construyeron mano
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="ColorRect" type="ColorRect" parent="MarcoPantalla/screen_container" unique_id=201947508]
-layout_mode = 2
 
 [node name="Carcasa" type="MarginContainer" parent="." unique_id=2086112063]
 layout_mode = 1
