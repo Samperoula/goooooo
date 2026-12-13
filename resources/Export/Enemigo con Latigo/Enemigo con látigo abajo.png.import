@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chilyytr3okus"
-path="res://.godot/imported/cantuna.png-54884fb4664b1b3535000240ec515038.ctex"
+uid="uid://cfa0l1jd4g1xx"
+path="res://.godot/imported/Enemigo con látigo abajo.png-4c86cd71daee09c7e51081a0c67f220b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/cantuna.png"
-dest_files=["res://.godot/imported/cantuna.png-54884fb4664b1b3535000240ec515038.ctex"]
+source_file="res://resources/Export/Enemigo con Latigo/Enemigo con látigo abajo.png"
+dest_files=["res://.godot/imported/Enemigo con látigo abajo.png-4c86cd71daee09c7e51081a0c67f220b.ctex"]
 
 [params]
 

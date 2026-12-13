@@ -15,6 +15,9 @@
 shader = ExtResource("2_crt")
 shader_parameter/encendido = 0.0
 shader_parameter/estatica = 0.0
+shader_parameter/curvatura = 0.026
+shader_parameter/mascara_fosforo = 0.095
+shader_parameter/fuerza_barrido = 0.1
 
 [node name="TestMenu" type="Control" unique_id=17144606]
 process_mode = 3
@@ -127,11 +130,11 @@ stretch_mode = 5
 [node name="tv_button" type="TextureButton" parent="." unique_id=2130667441]
 layout_mode = 0
 offset_left = 670.0
-offset_top = 32.0
+offset_top = 34.0
 offset_right = 766.0
-offset_bottom = 64.0
-mouse_default_cursor_shape = 2
+offset_bottom = 66.0
 focus_mode = 0
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("4_normal")
 texture_pressed = ExtResource("5_pressed")
 texture_hover = ExtResource("6_hover")
@@ -179,25 +182,6 @@ theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.05, 1)
 theme_override_font_sizes/font_size = 18
 text = "F11"
 flat = true
-
-[node name="Controles" type="Label" parent="." unique_id=1271337281]
-visible = false
-layout_mode = 0
-offset_left = 614.0
-offset_top = 338.0
-offset_right = 758.0
-offset_bottom = 492.0
-theme_override_colors/font_color = Color(0.83, 0.79, 0.72, 1)
-theme_override_font_sizes/font_size = 13
-text = "Mover
-WASD / flechas
-
-Acción y diálogo
-E / Enter / Espacio
-
-Sigilo
-Mayús"
-horizontal_alignment = 1
 
 [node name="Estatica" type="AudioStreamPlayer" parent="." unique_id=491683158]
 stream = ExtResource("10_noise")
