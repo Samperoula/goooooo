@@ -27,18 +27,20 @@ func _ready() -> void:
 
 	var titulo := Label.new()
 	titulo.text = "Los planos del atrio están rotos. Ordena las piezas."
-	titulo.size = Vector2(pantalla.x - 36, 20)
-	titulo.position = Vector2(18, 29)
+	titulo.size = Vector2(pantalla.x - 96, 40)
+	titulo.position = Vector2(48, 42)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 16)
+	titulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	titulo.add_theme_font_size_override("font_size", 18)
 	add_child(titulo)
 
 	var ayuda := Label.new()
 	ayuda.text = "Flechas: mover   ·   Enter: tomar / intercambiar"
-	ayuda.size = Vector2(pantalla.x - 36, 20)
-	ayuda.position = Vector2(18, pantalla.y - 52)
+	ayuda.size = Vector2(pantalla.x - 96, 40)
+	ayuda.position = Vector2(48, pantalla.y - 80)
 	ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ayuda.add_theme_font_size_override("font_size", 14)
+	ayuda.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ayuda.add_theme_font_size_override("font_size", 18)
 	ayuda.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	add_child(ayuda)
 

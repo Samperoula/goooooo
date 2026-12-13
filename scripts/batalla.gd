@@ -31,7 +31,7 @@ var aturdido_bajo_piedra := false
 # Alma
 var lamento_actual := {}
 var _lamentos_restantes := []
-# Lucifer
+# Diablo
 var frase_actual := {}
 var _frases_restantes := []
 
@@ -43,7 +43,7 @@ var _defensas := {}
 @onready var nombre_enemigo: Label = $NombreEnemigo
 @onready var aviso: Label = $Aviso
 @onready var frase: Label = $Frase
-@onready var menu: VBoxContainer = $Caja/Menu
+@onready var menu: GridContainer = $Caja/Menu
 @onready var mensaje: Label = $Caja/Mensaje
 @onready var indicador: Label = $Caja/Indicador
 
@@ -217,7 +217,7 @@ func _resolver_accion(accion: Dictionary, ataque: Dictionary) -> Dictionary:
 				"alma":
 					await _lamento("La oración la hiere y la enfurece.")
 				"lucifer":
-					await _mensaje("Lucifer sonríe. «Reza todo lo que quieras.»")
+					await _mensaje("El Diablo sonríe. «Reza todo lo que quieras.»")
 		"farol":
 			Estado.aceite -= 1
 			Sonido.tocar("golpe", 1.4)
@@ -283,10 +283,10 @@ func _resolver_accion(accion: Dictionary, ataque: Dictionary) -> Dictionary:
 				r.cancela = true
 				Estado.sospecha -= 10
 				dibujo.golpe()
-				await Juego.decir([["Lucifer", "…¡Indio astuto!"]])
-				await _mensaje("Lucifer pierde su turno. (−10 Sospecha)")
+				await Juego.decir([["Diablo", "…¡Indio astuto!"]])
+				await _mensaje("El Diablo pierde su turno. (−10 Sospecha)")
 			else:
-				await _mensaje("Esa cláusula no responde a lo que dijo. Lucifer se ríe.")
+				await _mensaje("Esa cláusula no responde a lo que dijo. El Diablo se ríe.")
 	return r
 
 
@@ -406,9 +406,9 @@ func _amanecer() -> void:
 	var t := create_tween()
 	t.tween_property(luz, "color:a", 0.6, 2.0)
 	t.parallel().tween_property(dibujo, "position:y", dibujo.position.y + 200, 2.5)
-	await Juego.decir([["Lucifer", "No… NO… ¡Me engañaste!"]])
+	await Juego.decir([["Diablo", "No… NO… ¡Me engañaste!"]])
 	await Juego.decir([["Cantuña", "¡Inti llukshin! (¡Sale el sol!)"]])
-	await _mensaje("El primer rayo de sol toca el atrio. Lucifer se hunde en la tierra.")
+	await _mensaje("El primer rayo de sol toca el atrio. El Diablo se hunde en la tierra.")
 	await _mensaje("El hueco de la piedra que falta queda vacío… para siempre.")
 	Juego.completar_amanecer()
 
@@ -417,8 +417,8 @@ func _revivir() -> bool:
 	await Juego.fade.oscurecer(0.6)
 	if tipo == "lucifer":
 		await Juego.decir([
-			["Lucifer", "No te mueras todavía. Te quiero entero al amanecer."],
-			["", "Lucifer te levanta del suelo. (−25 Alma)"],
+			["Diablo", "No te mueras todavía. Te quiero entero al amanecer."],
+			["", "El Diablo te levanta del suelo. (−25 Alma)"],
 		])
 	else:
 		await Juego.decir([
@@ -491,19 +491,64 @@ func _mostrar_menu(si: bool) -> void:
 		hijo.queue_free()
 	if not si:
 		return
-	var tam := 16 if _opciones.size() <= 4 else 14
+	var tam := _tamano_letra_opciones()
 	for i in _opciones.size():
 		var l := Label.new()
 		l.add_theme_font_size_override("font_size", tam)
-		var txt: String = _opciones[i]
-		if i == _seleccion:
-			l.text = "> " + txt
-			l.add_theme_color_override("font_color", Color(1, 0.85, 0.4))
-		else:
-			l.text = "   " + txt
-		if not _habilitadas[i]:
-			l.add_theme_color_override("font_color", Color(0.4, 0.4, 0.4))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.size_flags_vertical = Control.SIZE_FILL
 		menu.add_child(l)
+	_estilizar_opciones()
+
+
+func _tamano_letra_opciones() -> int:
+	var separacion := menu.get_theme_constant("h_separation")
+	var ancho := floorf((menu.size.x - separacion * (menu.columns - 1)) / menu.columns)
+	var alto_fila := 0.0
+	var alto_total := 0.0
+	var fuente := menu.get_theme_default_font()
+	var interlineado := menu.get_theme_constant("line_spacing", "Label")
+	for i in _opciones.size():
+		var parrafo := TextParagraph.new()
+		parrafo.width = ancho
+		parrafo.break_flags = TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE
+		parrafo.add_string("> " + str(_opciones[i]), fuente, 18)
+		var lineas := parrafo.get_line_count()
+		alto_fila = maxf(alto_fila, lineas * fuente.get_height(18) + maxi(0, lineas - 1) * interlineado)
+		if i % menu.columns == menu.columns - 1 or i == _opciones.size() - 1:
+			alto_total += alto_fila + (0 if i < menu.columns else menu.get_theme_constant("v_separation"))
+			alto_fila = 0.0
+	return 18 if alto_total <= menu.size.y else 9
+
+
+func _estilizar_opciones() -> void:
+	for i in _opciones.size():
+		var etiqueta := menu.get_child(i) as Label
+		var color := Color(1, 0.85, 0.4) if i == _seleccion else Color(0.93, 0.88, 0.80)
+		if not _habilitadas[i]:
+			color = Color(0.52, 0.49, 0.46)
+		etiqueta.text = ("> " if i == _seleccion else "  ") + str(_opciones[i])
+		etiqueta.add_theme_color_override("font_color", color)
+
+
+func _mover_seleccion(direccion: Vector2i) -> void:
+	if _seleccion < 0:
+		return
+	var paso := direccion.x
+	var celdas := _opciones.size()
+	if direccion.y != 0:
+		paso = direccion.y * menu.columns
+		# Completa la última fila para que arriba y abajo conserven la columna.
+		celdas = ceili(float(celdas) / menu.columns) * menu.columns
+	var siguiente := wrapi(_seleccion + paso, 0, celdas)
+	while siguiente != _seleccion:
+		if siguiente < _opciones.size() and _habilitadas[siguiente]:
+			_seleccion = siguiente
+			Sonido.tocar("texto")
+			_estilizar_opciones()
+			return
+		siguiente = wrapi(siguiente + paso, 0, celdas)
 
 
 func _process(_delta: float) -> void:
@@ -516,16 +561,16 @@ func _process(_delta: float) -> void:
 			_esperando_tecla = false
 			_tecla.emit()
 		return
-	if not _eligiendo:
+	if not _eligiendo or not menu.visible:
 		return
-	if Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_down"):
-		var paso := -1 if Input.is_action_just_pressed("move_up") else 1
-		for k in _opciones.size():
-			_seleccion = wrapi(_seleccion + paso, 0, _opciones.size())
-			if _habilitadas[_seleccion]:
-				break
-		Sonido.tocar("texto")
-		_mostrar_menu(true)
+	if Input.is_action_just_pressed("move_left"):
+		_mover_seleccion(Vector2i.LEFT)
+	elif Input.is_action_just_pressed("move_right"):
+		_mover_seleccion(Vector2i.RIGHT)
+	elif Input.is_action_just_pressed("move_up"):
+		_mover_seleccion(Vector2i.UP)
+	elif Input.is_action_just_pressed("move_down"):
+		_mover_seleccion(Vector2i.DOWN)
 	elif Input.is_action_just_pressed("aceptar") and _seleccion >= 0 and _habilitadas[_seleccion]:
 		Sonido.tocar("seleccion")
 		_elegido.emit(_seleccion)
@@ -548,7 +593,7 @@ func _actualizar_barra() -> void:
 # ======================================================================
 
 func _construir_interfaz() -> void:
-	dibujo.preparar(tipo)
+	dibujo.preparar(tipo, Juego.enemigo_actual)
 	dibujo.piedras = progreso if tipo == "capataz" else 0
 	nombre_enemigo.text = datos.nombre
 	barra.max_value = progreso_max

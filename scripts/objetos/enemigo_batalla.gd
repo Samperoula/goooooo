@@ -2,6 +2,7 @@ extends Node2D
 ## Presentación del enemigo durante los turnos.
 
 @export var cargador: SpriteFrames
+@export var latigo: SpriteFrames
 @export var capataz: SpriteFrames
 @export var alma: SpriteFrames
 @export var lucifer: SpriteFrames
@@ -16,9 +17,9 @@ var piedras := 0:
 			_actualizar_piedras()
 
 
-func preparar(tipo: String) -> void:
+func preparar(tipo: String, id: String) -> void:
 	var apariencias := {"normal": cargador, "capataz": capataz, "alma": alma, "lucifer": lucifer}
-	animacion.sprite_frames = apariencias[tipo]
+	animacion.sprite_frames = latigo if id == "latigo" else apariencias[tipo]
 	var escala := 8.0 if tipo in ["capataz", "lucifer"] else 6.0
 	animacion.scale = Vector2.ONE * escala
 	var textura := animacion.sprite_frames.get_frame_texture(&"idle", 0)

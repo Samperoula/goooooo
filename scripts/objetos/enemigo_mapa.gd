@@ -10,6 +10,7 @@ signal detectado
 		queue_redraw()
 @export var velocidad := 30.0
 @export var enemigo := "cargador"
+@export var apariencia: SpriteFrames
 
 @onready var animacion: AnimatedSprite2D = $Animacion
 var _inicio := Vector2.ZERO
@@ -23,6 +24,8 @@ func _ready() -> void:
 	if Juego.clave_enemigo(name) in Estado.enemigos_derrotados:
 		queue_free()
 		return
+	if apariencia != null:
+		animacion.sprite_frames = apariencia
 	animacion.orientar(recorrido)
 
 

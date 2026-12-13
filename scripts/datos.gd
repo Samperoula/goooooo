@@ -25,7 +25,7 @@ const ATAQUES := {
 	"pisoton": {"aviso": "Golpea el suelo con sus pezuñas…", "nombre": "Pisotón", "dano": 25, "defensas": DEF_PEZUNAS},
 	"bajo_piedra": {"aviso": "Camina bajo una piedra colgante y levanta el látigo…", "nombre": "Latigazo", "dano": 20,
 		"defensas": DEF_LATIGO, "especial": "bajo_piedra"},
-	# Lucifer
+	# Diablo
 	"fuego": {"aviso": "Sus manos se encienden…", "nombre": "Fuego", "dano": 25, "defensas": DEF_IMPULSO},
 	"susurro": {"aviso": "Se inclina hacia tu oído…", "nombre": "Susurro", "alma": 10, "defensas": DEF_PEZUNAS},
 	"mirada": {"aviso": "Sus ojos buscan dentro de ti…", "nombre": "Mirada", "sospecha": 15, "defensas": DEF_LATIGO},
@@ -38,7 +38,7 @@ const CLAUSULA_PRIMER_RAYO := "…al primer rayo del sol"
 const CLAUSULA_SI_Y_SOLO_SI := "Si y solo si se cumple todo"
 const PISTA_OBRERO := "El de la capa negra le teme a su propia palabra"
 
-# Frases de Lucifer y la cláusula que las desarma.
+# Frases del Diablo y la cláusula que las desarma.
 const FRASES_LUCIFER := [
 	{"frase": "La obra está completa.", "clausula": CLAUSULA_TODA_PIEDRA},
 	{"frase": "El plazo ya terminó. Es hora de pagar.", "clausula": CLAUSULA_PRIMER_RAYO},
@@ -56,6 +56,11 @@ const ENEMIGOS := {
 		"tipo": "normal", "nombre": "Demonio cargador", "voluntad": 40,
 		"ataques": ["mordida", "coletazo"], "color": Color(0.55, 0.12, 0.1),
 		"intro": "¡Un demonio cargador suelta su piedra y te mira!",
+	},
+	"latigo": {
+		"tipo": "normal", "nombre": "Vigía con látigo", "voluntad": 40,
+		"ataques": ["latigazo", "coletazo"], "color": Color(0.55, 0.12, 0.1),
+		"intro": "¡Un vigía con látigo te cierra el paso!",
 	},
 	"capataz": {
 		"tipo": "capataz", "nombre": "El Capataz", "piedras": 3,
@@ -80,7 +85,7 @@ const ENEMIGOS := {
 		],
 	},
 	"lucifer": {
-		"tipo": "lucifer", "nombre": "Lucifer", "campanadas": 6,
+		"tipo": "lucifer", "nombre": "Diablo", "campanadas": 6,
 		"ataques": ["fuego", "susurro", "mirada"], "color": Color(0.3, 0.04, 0.07),
 		"intro": "«Basta de juegos. Te llevaré antes de que salga el sol.»",
 	},
@@ -92,7 +97,6 @@ const PERSONAJES := {
 	"Fraile": Color(0.45, 0.35, 0.25),
 	"Hombre elegante": Color(0.15, 0.1, 0.12),
 	"Diablo": Color(0.6, 0.05, 0.05),
-	"Lucifer": Color(0.35, 0.0, 0.02),
 	"Obrero": Color(0.5, 0.45, 0.4),
 	"Alma en pena": Color(0.55, 0.7, 0.9),
 	"Escribano": Color(0.3, 0.25, 0.35),

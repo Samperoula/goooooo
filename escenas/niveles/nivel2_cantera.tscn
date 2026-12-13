@@ -14,6 +14,10 @@
 [ext_resource type="PackedScene" path="res://escenas/objetos/vigia.tscn" id="24_esp"]
 [ext_resource type="SpriteFrames" uid="uid://br6dd670hd2n3" path="res://resources/animaciones/capataz.tres" id="25_cap"]
 
+[ext_resource type="Texture2D" path="res://resources/arte/vela.png" id="26_vela"]
+[ext_resource type="Texture2D" path="res://resources/arte/calaveras.png" id="27_calaveras"]
+[ext_resource type="SpriteFrames" path="res://resources/animaciones/cargador_latigo.tres" id="28_latigo"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u6kcw"]
 texture = ExtResource("2_x1m66")
 1:0/0 = 0
@@ -607,63 +611,51 @@ build_mode = 1
 polygon = PackedVector2Array(304, 304, 304, 336, 432, 336, 432, 304)
 
 [node name="Antorcha1" type="PointLight2D" parent="." unique_id=74148378]
-position = Vector2(180, 456)
+position = Vector2(163, 459)
 color = Color(1, 0.6, 0.3, 1)
 energy = 0.9
 texture = SubResource("luz")
 texture_scale = 1.8
 
-[node name="Fuego" type="ColorRect" parent="Antorcha1" unique_id=398621953]
-offset_left = -1.0
-offset_top = -8.0
-offset_right = 2.0
-offset_bottom = -2.0
-color = Color(1, 0.6, 0.2, 1)
+[node name="Fuego" type="Sprite2D" parent="Antorcha1" unique_id=398621953]
+position = Vector2(0, 4)
+texture = ExtResource("26_vela")
 
 [node name="Antorcha2" type="PointLight2D" parent="." unique_id=262532053]
-position = Vector2(240, 354)
+position = Vector2(66, 169)
 color = Color(1, 0.6, 0.3, 1)
 energy = 0.9
 texture = SubResource("luz")
 texture_scale = 1.8
 
-[node name="Fuego" type="ColorRect" parent="Antorcha2" unique_id=707567951]
-offset_left = -1.0
-offset_top = -8.0
-offset_right = 2.0
-offset_bottom = -2.0
-color = Color(1, 0.6, 0.2, 1)
+[node name="Fuego" type="Sprite2D" parent="Antorcha2" unique_id=707567951]
+position = Vector2(0, 4)
+texture = ExtResource("26_vela")
 
 [node name="Antorcha3" type="PointLight2D" parent="." unique_id=1703840165]
-position = Vector2(378, 272)
+position = Vector2(360, 41)
 color = Color(1, 0.6, 0.3, 1)
 energy = 0.9
 texture = SubResource("luz")
 texture_scale = 1.8
 
-[node name="Fuego" type="ColorRect" parent="Antorcha3" unique_id=815379042]
-offset_left = -1.0
-offset_top = -8.0
-offset_right = 2.0
-offset_bottom = -2.0
-color = Color(1, 0.6, 0.2, 1)
+[node name="Fuego" type="Sprite2D" parent="Antorcha3" unique_id=815379042]
+position = Vector2(0, 4)
+texture = ExtResource("26_vela")
 
 [node name="Antorcha4" type="PointLight2D" parent="." unique_id=550350280]
-position = Vector2(507, 449)
+position = Vector2(557, 320)
 color = Color(1, 0.6, 0.3, 1)
 energy = 0.9
 texture = SubResource("luz")
 texture_scale = 1.8
 
-[node name="Fuego" type="ColorRect" parent="Antorcha4" unique_id=1131089381]
-offset_left = -1.0
-offset_top = -8.0
-offset_right = 2.0
-offset_bottom = -2.0
-color = Color(1, 0.6, 0.2, 1)
+[node name="Fuego" type="Sprite2D" parent="Antorcha4" unique_id=1131089381]
+position = Vector2(0, 4)
+texture = ExtResource("26_vela")
 
 [node name="Obrero" type="Node2D" parent="." unique_id=82340197]
-position = Vector2(230, 322)
+position = Vector2(56.76353, 178.70694)
 script = ExtResource("6_f")
 color_cuerpo = Color(0.55, 0.48, 0.4, 1)
 textura = ExtResource("20_tx")
@@ -680,23 +672,23 @@ radio = 20.0
 lineas = PackedStringArray()
 
 [node name="Altar1" type="Area2D" parent="." unique_id=545214838]
-position = Vector2(504, 471)
+position = Vector2(360.4028, 47.30597)
 script = ExtResource("9_a")
 id = "altar1"
 radio = 18.0
 lineas = PackedStringArray()
 
 [node name="Escalera" type="Area2D" parent="." unique_id=173240603]
-position = Vector2(462, 650)
+position = Vector2(571.0165, 313.89246)
 script = ExtResource("7_d")
 destino = "res://escenas/niveles/nivel3_criptas.tscn"
 dialogo_archivo = "res://dialogos/umbral_cripta.json"
 requiere_flag = "piedra_marcada"
 mensaje_cerrada = "Primero necesito la piedra marcada."
-tamano = Vector2(90, 19)
+tamano = Vector2(20, 24)
 
 [node name="Peldaños" type="Sprite2D" parent="Escalera" unique_id=1744317935]
-position = Vector2(45, 18)
+position = Vector2(8, 12)
 texture = ExtResource("22_tx")
 
 [node name="Piedras" type="Node2D" parent="." unique_id=1053108588]
@@ -740,6 +732,10 @@ color = Color(1, 0.5, 0.25, 1)
 texture = SubResource("luz")
 texture_scale = 2.2
 
+[node name="Fuego" type="Sprite2D" parent="Antorcha5"]
+position = Vector2(0, 4)
+texture = ExtResource("26_vela")
+
 [node name="Inicio" type="Marker2D" parent="." unique_id=659902454]
 position = Vector2(72, 482)
 
@@ -765,6 +761,8 @@ velocidad = 36.0
 position = Vector2(481, 265)
 recorrido = Vector2(28, 0)
 velocidad = 41.0
+enemigo = "latigo"
+apariencia = ExtResource("28_latigo")
 
 [node name="Cargador5" parent="." unique_id=1092284147 instance=ExtResource("8_pat")]
 position = Vector2(465, 351)
@@ -814,3 +812,58 @@ position = Vector2(56.76353, 178.70694)
 
 [node name="Salida del nivel" type="Marker2D" parent="." unique_id=1789297053]
 position = Vector2(583.0165, 325.89246)
+
+[node name="PosicionarAltar1" type="RemoteTransform2D" parent="Lugar donde esta el altar"]
+position = Vector2(0, 0)
+remote_path = NodePath("../../Altar1")
+update_rotation = false
+update_scale = false
+
+[node name="PosicionarObrero" type="RemoteTransform2D" parent="Lugar donde esta el prisionerodelnivel"]
+position = Vector2(0, 0)
+remote_path = NodePath("../../Obrero")
+update_rotation = false
+update_scale = false
+
+[node name="PosicionarEscalera" type="RemoteTransform2D" parent="Salida del nivel"]
+position = Vector2(-12, -12)
+remote_path = NodePath("../../Escalera")
+update_rotation = false
+update_scale = false
+
+[node name="Restos" type="Node2D" parent="."]
+
+[node name="Calaveras1" type="Sprite2D" parent="Restos"]
+position = Vector2(48, 454)
+texture = ExtResource("27_calaveras")
+flip_h = false
+
+[node name="Calaveras2" type="Sprite2D" parent="Restos"]
+position = Vector2(204, 324)
+texture = ExtResource("27_calaveras")
+flip_h = true
+
+[node name="Calaveras3" type="Sprite2D" parent="Restos"]
+position = Vector2(72, 214)
+texture = ExtResource("27_calaveras")
+flip_h = false
+
+[node name="Calaveras4" type="Sprite2D" parent="Restos"]
+position = Vector2(379, 80)
+texture = ExtResource("27_calaveras")
+flip_h = true
+
+[node name="Calaveras5" type="Sprite2D" parent="Restos"]
+position = Vector2(496, 240)
+texture = ExtResource("27_calaveras")
+flip_h = false
+
+[node name="Calaveras6" type="Sprite2D" parent="Restos"]
+position = Vector2(559, 350)
+texture = ExtResource("27_calaveras")
+flip_h = true
+
+[node name="Calaveras7" type="Sprite2D" parent="Restos"]
+position = Vector2(530, 603)
+texture = ExtResource("27_calaveras")
+flip_h = false

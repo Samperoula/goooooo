@@ -24,7 +24,7 @@ var _destino := 1
 var _espera := 0.0
 var _enfriamiento := 0.0
 var _cono := PackedVector2Array()
-const IDLE_LUCIFER := preload("res://resources/animaciones/lucifer.tres")
+const DIABLO_MAPA := preload("res://resources/animaciones/diablo_mapa.tres")
 @onready var animacion: AnimatedSprite2D = $Animacion
 var _flotacion := 0.0
 
@@ -36,7 +36,8 @@ func _ready() -> void:
 	if puntos.size() > 1:
 		mirando = (puntos[1] - puntos[0]).normalized()
 	if estilo == "diablo":
-		animacion.sprite_frames = IDLE_LUCIFER
+		animacion.sprite_frames = DIABLO_MAPA
+		animacion.position.y = -22.0
 	animacion.orientar(Vector2.ZERO)
 	# El cono y el fantasma brillan aunque el nivel esté oscuro
 	var m := CanvasItemMaterial.new()
@@ -55,7 +56,10 @@ func _physics_process(delta: float) -> void:
 		animacion.position.y = -10.0 + sin(_flotacion * 3.0) * 2.0
 		animacion.modulate.a = 0.28 if congelado else 0.72 + sin(_flotacion * 5.0) * 0.15
 	else:
-		animacion.orientar(Vector2.ZERO if congelado else mirando)
+		animacion.flip_h = mirando.x > 0.0
+		var anim: StringName = &"idle" if congelado or _espera > 0.0 else &"caminar"
+		if animacion.animation != anim:
+			animacion.play(anim)
 	_calcular_cono()
 	queue_redraw()
 	_enfriamiento = maxf(_enfriamiento - delta, 0.0)
