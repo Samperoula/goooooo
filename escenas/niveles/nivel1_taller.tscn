@@ -7,12 +7,18 @@
 [ext_resource type="Script" uid="uid://cu8fan67spiy1" path="res://scripts/objetos/interactuable.gd" id="4_i"]
 [ext_resource type="SpriteFrames" path="res://resources/animaciones/diablo_mapa.tres" id="7_d"]
 [ext_resource type="Texture2D" uid="uid://biylxfggsn1so" path="res://resources/letter.png" id="8_c"]
-[ext_resource type="Texture2D" uid="uid://do1lofx041pul" path="res://resources/item.png" id="9_i"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel1/Plano.png" id="9_i"]
+[ext_resource type="Shader" path="res://scripts/ui/contorno.gdshader" id="9_contorno"]
 
 [ext_resource type="PackedScene" path="res://escenas/objetos/despertar_cantuna.tscn" id="10_cama"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/puerta_taller.tscn" id="11_puerta"]
 [ext_resource type="SpriteFrames" path="res://resources/animaciones/fraile_taller.tres" id="12_fraile"]
 [ext_resource type="Texture2D" path="res://resources/Export/Nivel1/cajonerachiquita.png" id="13_cajonera"]
+
+[sub_resource type="ShaderMaterial" id="ContornoPlanos"]
+shader = ExtResource("9_contorno")
+shader_parameter/color = Color(0.91, 0.79, 0.65, 1)
+shader_parameter/ampliar_bordes = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wyw6d"]
 texture = ExtResource("3_8utd8")
@@ -323,8 +329,8 @@ pista = "Planos"
 lineas = PackedStringArray()
 
 [node name="Planos" type="Sprite2D" parent="Mesa" unique_id=18384851]
+material = SubResource("ContornoPlanos")
 position = Vector2(0, -6)
-scale = Vector2(0.65, 0.65)
 texture = ExtResource("9_i")
 
 [node name="Carta" type="Area2D" parent="." unique_id=685335088]

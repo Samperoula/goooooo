@@ -94,7 +94,7 @@ func danar(cantidad: int) -> String:
 	return "ok"
 
 
-## El diablo te revive: no hay game over, pero cobra Alma.
+## Una derrota devuelve a Cantuña al punto de control y cuesta Alma.
 func revivir() -> void:
 	alma -= ALMA_POR_REVIVIR
 	vida = maxi(vida, VIDA_AL_REVIVIR)
@@ -116,6 +116,8 @@ func resultado_amanecer() -> String:
 		return condenacion
 	if not flag("amanecer"):
 		return ""
+	if not flag("piedra_escondida") or not flag("piedra_falsa_retirada"):
+		return "condenacion_sospecha"
 	if flag("obrero_ayudado") and flag("fraile_desenmascarado"):
 		return "verdad_oculta"
 	return "salvacion"

@@ -9,6 +9,7 @@ const NIVEL_1 := "res://escenas/niveles/nivel1_taller.tscn"
 const NIVEL_2 := "res://escenas/niveles/nivel2_cantera.tscn"
 const NIVEL_3 := "res://escenas/niveles/nivel3_criptas.tscn"
 const NIVEL_4 := "res://escenas/niveles/nivel4_atrio.tscn"
+const SOSPECHA_POR_PATRULLA := 8
 
 # ---------------- Ataques ----------------
 # "defensas": multiplicador de cada defensa. 0.0 = esquiva (+ turno libre), 0.5 = mitad, 1.0 = completo.
@@ -86,7 +87,7 @@ const ENEMIGOS := {
 	},
 	"lucifer": {
 		"tipo": "lucifer", "nombre": "Diablo", "campanadas": 6,
-		"ataques": ["fuego", "susurro", "mirada"], "color": Color(0.3, 0.04, 0.07),
+		"ataques": ["fuego", "susurro", "mirada", "fuego", "mirada", "fuego"], "color": Color(0.3, 0.04, 0.07),
 		"intro": "«Basta de juegos. Te llevaré antes de que salga el sol.»",
 	},
 }

@@ -23,7 +23,10 @@ var _cache := {}
 var _sfx: Array[AudioStreamPlayer] = []
 var _amb := AudioStreamPlayer.new()
 var _amb_actual := ""
-var volumen := 2  ## 0 = mudo … 3 = máximo (lo cambia la perilla de la TV)
+var volumen := 40.0:  ## La perilla ajusta una ganancia lineal del 0 al 100.
+	set(valor):
+		volumen = clampf(valor, 0.0, 100.0)
+		aplicar_volumen()
 
 
 func _ready() -> void:
@@ -38,8 +41,9 @@ func _ready() -> void:
 
 
 func aplicar_volumen() -> void:
-	var db: float = [-80.0, -16.0, -8.0, 0.0][volumen]
-	AudioServer.set_bus_volume_db(0, db)
+	if volumen > 0.0:
+		AudioServer.set_bus_volume_linear(0, volumen / 100.0)
+	AudioServer.set_bus_mute(0, volumen == 0.0)
 
 
 func tocar(nombre: String, tono := 1.0) -> void:

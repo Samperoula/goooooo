@@ -24,7 +24,7 @@ func iniciar() -> void:
 
 
 func _combatir(enemigo: String, nodo: StringName) -> void:
-	Juego.iniciar_batalla(enemigo, Juego.clave_enemigo(nodo), jugador.global_position)
+	Juego.iniciar_batalla(enemigo, Juego.clave_enemigo(nodo), jugador.global_position, Datos.SOSPECHA_POR_PATRULLA)
 
 
 func _al_ver_el_vigia(vigia: Node2D) -> void:
@@ -112,7 +112,7 @@ func _oferta_diablo() -> void:
 func _arena_capataz() -> void:
 	guardar_checkpoint($AntesArena.global_position)
 	if not Estado.flag("capataz_saltado"):
-		_combatir("capataz", $Capataz.name)
+		Juego.iniciar_batalla("capataz", Juego.clave_enemigo($Capataz.name), jugador.global_position)
 		return
 
 	Juego.en_cinematica = true

@@ -1,6 +1,9 @@
 extends Control
 ## Enciende el tubo y conserva el juego dentro de la pantalla de la TV.
 
+const BRILLO_MIN := 0.65
+const BRILLO_MAX := 1.45
+
 @onready var pantalla: SubViewportContainer = $MarcoPantalla/screen_container
 @onready var viewport: SubViewport = pantalla.get_node("RPGViewport")
 @onready var tubo: ShaderMaterial = pantalla.material
@@ -21,9 +24,9 @@ func _ready() -> void:
 		viewport.get_node("Dialogo"), viewport.get_node("Fade"))
 	Juego.reinicio_solicitado.connect(_iniciar_partida)
 	boton.pressed.connect(_on_tv_button_pressed)
-	$Volumen.pressed.connect(_cambiar_volumen)
-	$Formato.pressed.connect(_pantalla_completa)
-	_actualizar_volumen()
+	$Volumen.inicializar(Sonido.volumen)
+	var brillo: float = tubo.get_shader_parameter("brillo")
+	$Brillo.inicializar(inverse_lerp(BRILLO_MIN, BRILLO_MAX, brillo) * 100.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -101,15 +104,12 @@ func _ruido(valor: float) -> void:
 	tubo.set_shader_parameter("estatica", valor)
 
 
-func _cambiar_volumen() -> void:
-	Sonido.volumen = (Sonido.volumen + 1) % 4
-	Sonido.aplicar_volumen()
-	_actualizar_volumen()
-	Sonido.tocar("seleccion")
+func _cambiar_volumen(valor: float) -> void:
+	Sonido.volumen = valor
 
 
-func _actualizar_volumen() -> void:
-	$Volumen.text = "VOL %d" % Sonido.volumen
+func _cambiar_brillo(valor: float) -> void:
+	tubo.set_shader_parameter("brillo", lerpf(BRILLO_MIN, BRILLO_MAX, valor / 100.0))
 
 
 func _pantalla_completa() -> void:

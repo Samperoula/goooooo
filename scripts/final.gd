@@ -38,7 +38,9 @@ var _listo := false
 
 func _ready() -> void:
 	size = get_viewport_rect().size
-	var datos: Dictionary = FINALES.get(Juego.final_tipo, FINALES["demo"])
+	var datos: Dictionary = FINALES.get(Juego.final_tipo, FINALES["demo"]).duplicate()
+	if Juego.final_tipo == "condenacion_sospecha" and not Estado.flag("piedra_escondida"):
+		datos.texto = "El diablo descubre el plan de Cantuña antes de que esconda la piedra.\nEl atrio está completo. El pacto se cumple."
 	Juego.final_tipo = ""
 
 	var fondo := ColorRect.new()

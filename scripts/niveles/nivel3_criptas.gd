@@ -122,13 +122,16 @@ func _on_fraile(_id: String, fraile: Node2D) -> void:
 func _on_escribano() -> void:
 	Sonido.tocar("descubierto")
 	Juego.en_cinematica = true
-	await Juego.decir([["Escribano", "¡¿Quién anda ahí?! ¡Pasos! ¡AMO, UN INTRUSO!"]])
+	Estado.sospecha += 15
+	await Juego.decir([["Escribano", "¡¿Quién anda ahí?! ¡Pasos! ¡AMO, UN INTRUSO!"], ["", "(+15 Sospecha)"]])
 	Juego.en_cinematica = false
+	if Juego.revisar_final():
+		return
 	await revivir_en_mapa()
 
 
 func _on_alma_detecta(vigia: Node2D) -> void:
-	Juego.iniciar_batalla("alma", Juego.clave_enemigo(vigia.name), jugador.global_position)
+	Juego.iniciar_batalla("alma", Juego.clave_enemigo(vigia.name), jugador.global_position, Datos.SOSPECHA_POR_PATRULLA)
 
 
 func _oferta_diablo() -> void:

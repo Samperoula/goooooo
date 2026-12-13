@@ -3,7 +3,7 @@ extends "res://scripts/nivel.gd"
 ## Orden: despertar → hablar con el fraile (carta) → mesa (puzzle de planos)
 ## → aparece el hombre elegante → firmar el pacto → salir por la puerta.
 
-const Puzzle := preload("res://scripts/ui/puzzle_planos.gd")
+const Puzzle := preload("res://escenas/ui/puzzle_planos.tscn")
 const DialogoDatos := preload("res://scripts/objetos/dialogo_datos.gd")
 
 @onready var fraile: Node2D = $Fraile
@@ -95,7 +95,7 @@ func _on_mesa(_id: String) -> void:
 		await Juego.decir([["Cantuña", "Los planos del atrio… están hechos pedazos. El fraile aún espera junto a la puerta."]])
 		return
 	Juego.en_cinematica = true
-	var puzzle := Puzzle.new()
+	var puzzle := Puzzle.instantiate()
 	Juego.contenedor.get_parent().add_child(puzzle)  # dentro de la pantalla, encima del nivel
 	await puzzle.resuelto
 	await Juego.decir([["Cantuña", "Ya están en orden… Faltan cientos de piedras. Es imposible."]])

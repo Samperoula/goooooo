@@ -1,12 +1,14 @@
 extends "res://scripts/nivel.gd"
 ## Nivel 4 · El atrio, en la superficie (amanecer).
-## Parte A: el diablo busca entre las columnas con su mirada roja (si te ve: −40 Vida).
+## Parte A: el Diablo patrulla la plaza con su mirada roja.
 ##          Hay que acercarse al hueco sin ser visto y sacar la piedra falsa.
 ##          Oferta 3: "Dime dónde está la piedra" (aceptar = Condenación).
 ## Parte B: combate por turnos durante seis campanadas.
 ## El mapa y sus encuentros se editan en nivel4_atrio.tscn.
 
 const DANO_MIRADA := 40
+const SOSPECHA_MIRADA := 15
+const ENCUADRE_ATRIO := Vector2(0, -16)
 
 @onready var diablo: Node2D = $Diablo
 @onready var hueco: Area2D = $Hueco
@@ -16,7 +18,11 @@ const DANO_MIRADA := 40
 func iniciar() -> void:
 	hueco.interactuado.connect(_on_hueco)
 	diablo.detectado.connect(_on_visto)
-	if Estado.flag("piedra_falsa_colocada"):
+	jugador.camara.offset = ENCUADRE_ATRIO
+	if Estado.flag("piedra_falsa_retirada"):
+		hueco.activo = true
+		hueco.pista = "Enfrentar al Diablo"
+	elif Estado.flag("piedra_falsa_colocada"):
 		piedra_falsa.show()
 		hueco.activo = true
 	else:
@@ -26,6 +32,7 @@ func iniciar() -> void:
 func _entrada() -> void:
 	Juego.en_cinematica = true
 	diablo.congelado = true
+	jugador.camara.offset = Vector2(0, -108)
 	Sonido.tocar("campana")
 	await get_tree().create_timer(0.8, false).timeout
 	await Juego.decir([
@@ -34,6 +41,8 @@ func _entrada() -> void:
 		["", "El atrio está terminado… salvo por un hueco en el suelo."],
 		["Diablo", "FALTA UNA. ¿DÓNDE ESTÁ, CANTUÑA?"],
 	])
+	var encuadre := create_tween()
+	encuadre.tween_property(jugador.camara, "offset", ENCUADRE_ATRIO, 0.85)
 	Sonido.tocar("trueno")
 	await Juego.fade.destello(Color(0.8, 0.1, 0.05), 2)
 	piedra_falsa.visible = true
@@ -45,7 +54,7 @@ func _entrada() -> void:
 	await Juego.decir([
 		["Diablo", "No importa. Traje otra. Cuando salga el sol, la obra estará completa."],
 		["Cantuña", "Una piedra falsa… Si se queda en el hueco, el pacto se cumple."],
-		["", "Escóndete entre las columnas. Acércate al hueco sin que su mirada roja te toque y saca la piedra falsa."],
+		["", "Bordea la plaza o usa los muretes de los lados. Acércate al hueco cuando el Diablo mire en otra dirección."],
 	])
 	Estado.poner_flag("piedra_falsa_colocada")
 	hueco.activo = true
@@ -58,7 +67,13 @@ func _on_visto(_v: Node2D) -> void:
 	Juego.en_cinematica = true
 	await Juego.fade.destello(Color(1, 0.1, 0.05), 2)
 	var r := Estado.danar(DANO_MIRADA)
-	await Juego.decir([["Diablo", "¡TE VEO, CANTUÑA!"], ["", "Su mirada te quema. (−%d Vida)" % DANO_MIRADA]])
+	Estado.sospecha += SOSPECHA_MIRADA
+	await Juego.decir([
+		["Diablo", "¡TE VEO, CANTUÑA!"],
+		["", "Su mirada te quema. (−%d Vida, +%d Sospecha)" % [DANO_MIRADA, SOSPECHA_MIRADA]],
+	])
+	if Juego.revisar_final():
+		return
 	if r == "revive":
 		await revivir_en_mapa()
 		return
@@ -71,6 +86,9 @@ func _on_visto(_v: Node2D) -> void:
 
 
 func _on_hueco(_id: String) -> void:
+	if Estado.flag("piedra_falsa_retirada"):
+		_enfrentar_diablo()
+		return
 	if not piedra_falsa.visible:
 		return
 	Juego.en_cinematica = true
@@ -81,6 +99,7 @@ func _on_hueco(_id: String) -> void:
 	t.parallel().tween_property(piedra_falsa, "modulate:a", 0.0, 0.4)
 	await t.finished
 	piedra_falsa.visible = false
+	Estado.poner_flag("piedra_falsa_retirada")
 	await Juego.decir([["", "Cantuña arranca la piedra falsa del hueco y la lanza lejos."]])
 	# Oferta 3: la última tentación
 	await Juego.decir([["Diablo", "…Estás cansado, Cantuña. Yo también."]])
@@ -100,4 +119,8 @@ func _on_hueco(_id: String) -> void:
 		["Diablo", "Entonces… basta de juegos."],
 	])
 	Juego.en_cinematica = false
+	_enfrentar_diablo()
+
+
+func _enfrentar_diablo() -> void:
 	Juego.iniciar_batalla("lucifer", Juego.clave_enemigo("Lucifer"), jugador.global_position)

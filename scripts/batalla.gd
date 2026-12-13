@@ -17,6 +17,10 @@ const DANO_ORAR := 10
 const DANO_FAROL := 20
 const DANO_AGUA := 40
 const VIDA_OFERTA_DIABLO := 30
+const COSTO_AYUDA := 25
+const SOSPECHA_ORACION := 12
+const SOSPECHA_ERROR_CONTRATO := 12
+const CIELO_AMANECER := Color(1.0, 0.62, 0.39)
 
 var datos: Dictionary
 var tipo := "normal"
@@ -46,6 +50,8 @@ var _defensas := {}
 @onready var menu: GridContainer = $Caja/Menu
 @onready var mensaje: Label = $Caja/Mensaje
 @onready var indicador: Label = $Caja/Indicador
+@onready var cielo: ColorRect = $Atrio/Cielo
+@onready var cielo_inicial: Color = cielo.color
 
 var _opciones: Array = []
 var _habilitadas: Array = []
@@ -74,6 +80,8 @@ func _ready() -> void:
 			progreso = 0
 			_frases_restantes = Datos.FRASES_LUCIFER.duplicate()
 	_construir_interfaz()
+	$Atrio.visible = tipo == "lucifer"
+	$Fondo.visible = tipo != "lucifer"
 	Sonido.ambiente("lucifer" if tipo == "lucifer" else "batalla")
 	_bucle.call_deferred()
 
@@ -84,6 +92,8 @@ func _ready() -> void:
 
 func _bucle() -> void:
 	await get_tree().create_timer(0.4, false).timeout
+	if Juego.revisar_final():
+		return
 	await _mensaje(datos.intro)
 	while true:
 		ronda += 1
@@ -96,7 +106,7 @@ func _bucle() -> void:
 
 		var accion := await _elegir_accion(ataque)
 		var r := await _resolver_accion(accion, ataque)
-		if await _revisar_victoria():
+		if Juego.en_transicion or Juego.revisar_final() or await _revisar_victoria():
 			return
 
 		if not ataque.is_empty() and not r.cancela:
@@ -107,6 +117,8 @@ func _bucle() -> void:
 		if tipo == "lucifer":
 			progreso += 1
 			_actualizar_barra()
+			var luz := cielo_inicial.lerp(CIELO_AMANECER, float(progreso) / progreso_max)
+			create_tween().tween_property(cielo, "color", luz, 0.8)
 			Sonido.tocar("campana")
 			await _mensaje("¡DONG! Suena la campanada %d de %d." % [progreso, progreso_max])
 			if await _revisar_victoria():
@@ -143,6 +155,8 @@ func _preparar_ronda() -> Dictionary:
 			lamento_actual = _lamentos_restantes.pop_back()
 			_mostrar_aviso("«" + lamento_actual.texto + "»")
 			return {}  # el alma solo ataca si la provocas
+		"lucifer":
+			ataque = Datos.ATAQUES[datos.ataques[(ronda - 1) % datos.ataques.size()]].duplicate()
 		_:
 			ataque = Datos.ATAQUES[datos.ataques.pick_random()].duplicate()
 	_defensas = ataque.get("defensas", {})
@@ -163,7 +177,7 @@ func _elegir_accion(ataque: Dictionary) -> Dictionary:
 				habil = [true, true, h and Estado.aceite > 0, h and Estado.agua_bendita > 0]
 			"lucifer":
 				ids = ["defender", "citar", "orar", "objetos"]
-				opciones = ["Defender", "Citar cláusula", "Orar", "Objetos"]
+				opciones = ["Defender", "Citar cláusula", "Orar (+%d Sospecha)" % SOSPECHA_ORACION, "Objetos"]
 				habil = [not ataque.is_empty(), not Estado.clausulas.is_empty(), true, h and Estado.agua_bendita > 0]
 			_:
 				ids = ["orar", "farol", "defender", "objetos"]
@@ -217,7 +231,8 @@ func _resolver_accion(accion: Dictionary, ataque: Dictionary) -> Dictionary:
 				"alma":
 					await _lamento("La oración la hiere y la enfurece.")
 				"lucifer":
-					await _mensaje("El Diablo sonríe. «Reza todo lo que quieras.»")
+					Estado.sospecha += SOSPECHA_ORACION
+					await _mensaje("El Diablo estudia tus palabras. (+%d Sospecha)" % SOSPECHA_ORACION)
 		"farol":
 			Estado.aceite -= 1
 			Sonido.tocar("golpe", 1.4)
@@ -286,7 +301,8 @@ func _resolver_accion(accion: Dictionary, ataque: Dictionary) -> Dictionary:
 				await Juego.decir([["Diablo", "…¡Indio astuto!"]])
 				await _mensaje("El Diablo pierde su turno. (−10 Sospecha)")
 			else:
-				await _mensaje("Esa cláusula no responde a lo que dijo. El Diablo se ríe.")
+				Estado.sospecha += SOSPECHA_ERROR_CONTRATO
+				await _mensaje("La cláusula no responde a lo que dijo. (+%d Sospecha)" % SOSPECHA_ERROR_CONTRATO)
 	return r
 
 
@@ -308,7 +324,8 @@ func _ataque_enemigo(ataque: Dictionary, mult: float) -> bool:
 	var partes := []
 	var resultado := "ok"
 	if ataque.has("dano"):
-		var d := int(round(ataque.dano * mult))
+		var fuerza := 1.25 if Estado.nivel_alma() == 2 else 1.0
+		var d := roundi(ataque.dano * mult * fuerza)
 		resultado = Estado.danar(d)
 		partes.append("pierdes %d de Vida" % d)
 	if ataque.has("alma"):
@@ -417,8 +434,8 @@ func _revivir() -> bool:
 	await Juego.fade.oscurecer(0.6)
 	if tipo == "lucifer":
 		await Juego.decir([
-			["Diablo", "No te mueras todavía. Te quiero entero al amanecer."],
-			["", "El Diablo te levanta del suelo. (−25 Alma)"],
+			["Diablo", "Caíste antes del amanecer. Te quiero entero para cobrar."],
+			["", "Vuelves al último punto de control con 50 de Vida. (−25 Alma)"],
 		])
 	else:
 		await Juego.decir([
@@ -430,8 +447,6 @@ func _revivir() -> bool:
 	await Juego.fade.aclarar(0.2)
 	if Juego.revisar_final():
 		return false
-	if tipo == "lucifer":
-		return true  # la pelea final sigue
 	Juego.terminar_batalla("revive")
 	return false
 
@@ -439,10 +454,10 @@ func _revivir() -> bool:
 func _oferta_diablo() -> bool:
 	var r := await Juego.preguntar("Diablo",
 		"Te ves cansado, Cantuña. Puedo terminar esta pelea ahora mismo…",
-		["Rechazar", "Aceptar (−20 Alma, +20 Sospecha)"])
+		["Rechazar", "Aceptar (−%d Alma, +%d Sospecha)" % [COSTO_AYUDA, COSTO_AYUDA]])
 	if r == 1:
-		Estado.alma -= 20
-		Estado.sospecha += 20
+		Estado.alma -= COSTO_AYUDA
+		Estado.sospecha += COSTO_AYUDA
 		await Juego.decir([["Diablo", "Así me gusta. Recuerda quién te ayudó."]])
 		if Juego.revisar_final():
 			return true

@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" path="res://resources/animaciones/lucifer.tres" id="6"]
 
 [ext_resource type="SpriteFrames" path="res://resources/animaciones/cargador_latigo.tres" id="7"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/ambientacion_atrio.tscn" id="8_atrio"]
 
 [sub_resource type="Gradient" id="Escenario"]
 offsets = PackedFloat32Array(0, 0.48, 0.52, 1)
@@ -54,6 +55,11 @@ anchor_bottom = 1.0
 mouse_filter = 2
 texture = SubResource("Fondo")
 expand_mode = 1
+
+[node name="Atrio" parent="." instance=ExtResource("8_atrio")]
+visible = false
+position = Vector2(-63, 187)
+modulate = Color(0.72, 0.60, 0.69, 1)
 
 [node name="Enemigo" type="Node2D" parent="."]
 position = Vector2(257, 210)

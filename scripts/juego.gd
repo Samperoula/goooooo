@@ -73,8 +73,11 @@ func clave_enemigo(nodo: StringName) -> String:
 	return "%s:%s" % [escena_actual, nodo]
 
 
-func iniciar_batalla(enemigo: String, clave: String, posicion: Vector2) -> void:
+func iniciar_batalla(enemigo: String, clave: String, posicion: Vector2, sospecha_deteccion := 0) -> void:
 	if not jugador_puede_moverse() or escena_actual == Datos.ESCENA_BATALLA:
+		return
+	Estado.sospecha += sospecha_deteccion
+	if revisar_final():
 		return
 	enemigo_actual = enemigo
 	mapa_retorno = escena_actual
