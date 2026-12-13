@@ -13,10 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://do1lofx041pul" path="res://resources/item.png" id="23_tx"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/vigia.tscn" id="24_esp"]
 [ext_resource type="SpriteFrames" uid="uid://br6dd670hd2n3" path="res://resources/animaciones/capataz.tres" id="25_cap"]
-
 [ext_resource type="Texture2D" path="res://resources/arte/vela.png" id="26_vela"]
 [ext_resource type="Texture2D" path="res://resources/arte/calaveras.png" id="27_calaveras"]
-[ext_resource type="SpriteFrames" path="res://resources/animaciones/cargador_latigo.tres" id="28_latigo"]
+[ext_resource type="SpriteFrames" uid="uid://cii0fup2jaeeq" path="res://resources/animaciones/cargador_latigo.tres" id="28_latigo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u6kcw"]
 texture = ExtResource("2_x1m66")
@@ -732,7 +731,7 @@ color = Color(1, 0.5, 0.25, 1)
 texture = SubResource("luz")
 texture_scale = 2.2
 
-[node name="Fuego" type="Sprite2D" parent="Antorcha5"]
+[node name="Fuego" type="Sprite2D" parent="Antorcha5" unique_id=1758453038]
 position = Vector2(0, 4)
 texture = ExtResource("26_vela")
 
@@ -807,63 +806,57 @@ shape = SubResource("GatilloArena")
 position = Vector2(360.4028, 47.30597)
 scale = Vector2(2, 2)
 
-[node name="Lugar donde esta el prisionerodelnivel" type="Marker2D" parent="." unique_id=1973210522]
-position = Vector2(56.76353, 178.70694)
-
-[node name="Salida del nivel" type="Marker2D" parent="." unique_id=1789297053]
-position = Vector2(583.0165, 325.89246)
-
-[node name="PosicionarAltar1" type="RemoteTransform2D" parent="Lugar donde esta el altar"]
-position = Vector2(0, 0)
+[node name="PosicionarAltar1" type="RemoteTransform2D" parent="Lugar donde esta el altar" unique_id=1047584000]
 remote_path = NodePath("../../Altar1")
 update_rotation = false
 update_scale = false
 
-[node name="PosicionarObrero" type="RemoteTransform2D" parent="Lugar donde esta el prisionerodelnivel"]
-position = Vector2(0, 0)
+[node name="Lugar donde esta el prisionerodelnivel" type="Marker2D" parent="." unique_id=1973210522]
+position = Vector2(56.76353, 178.70694)
+
+[node name="PosicionarObrero" type="RemoteTransform2D" parent="Lugar donde esta el prisionerodelnivel" unique_id=1237430118]
 remote_path = NodePath("../../Obrero")
 update_rotation = false
 update_scale = false
 
-[node name="PosicionarEscalera" type="RemoteTransform2D" parent="Salida del nivel"]
+[node name="Salida del nivel" type="Marker2D" parent="." unique_id=1789297053]
+position = Vector2(583.0165, 325.89246)
+
+[node name="PosicionarEscalera" type="RemoteTransform2D" parent="Salida del nivel" unique_id=1792534665]
 position = Vector2(-12, -12)
 remote_path = NodePath("../../Escalera")
 update_rotation = false
 update_scale = false
 
-[node name="Restos" type="Node2D" parent="."]
+[node name="Restos" type="Node2D" parent="." unique_id=230812280]
 
-[node name="Calaveras1" type="Sprite2D" parent="Restos"]
+[node name="Calaveras1" type="Sprite2D" parent="Restos" unique_id=1213475602]
 position = Vector2(48, 454)
 texture = ExtResource("27_calaveras")
-flip_h = false
 
-[node name="Calaveras2" type="Sprite2D" parent="Restos"]
+[node name="Calaveras2" type="Sprite2D" parent="Restos" unique_id=1690465343]
 position = Vector2(204, 324)
 texture = ExtResource("27_calaveras")
 flip_h = true
 
-[node name="Calaveras3" type="Sprite2D" parent="Restos"]
+[node name="Calaveras3" type="Sprite2D" parent="Restos" unique_id=1108607027]
 position = Vector2(72, 214)
 texture = ExtResource("27_calaveras")
-flip_h = false
 
-[node name="Calaveras4" type="Sprite2D" parent="Restos"]
+[node name="Calaveras4" type="Sprite2D" parent="Restos" unique_id=1815945164]
 position = Vector2(379, 80)
 texture = ExtResource("27_calaveras")
 flip_h = true
 
-[node name="Calaveras5" type="Sprite2D" parent="Restos"]
+[node name="Calaveras5" type="Sprite2D" parent="Restos" unique_id=1193595056]
 position = Vector2(496, 240)
 texture = ExtResource("27_calaveras")
-flip_h = false
 
-[node name="Calaveras6" type="Sprite2D" parent="Restos"]
+[node name="Calaveras6" type="Sprite2D" parent="Restos" unique_id=936099321]
 position = Vector2(559, 350)
 texture = ExtResource("27_calaveras")
 flip_h = true
 
-[node name="Calaveras7" type="Sprite2D" parent="Restos"]
+[node name="Calaveras7" type="Sprite2D" parent="Restos" unique_id=290438898]
 position = Vector2(530, 603)
 texture = ExtResource("27_calaveras")
-flip_h = false
