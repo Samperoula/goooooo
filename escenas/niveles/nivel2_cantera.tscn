@@ -7,15 +7,20 @@
 [ext_resource type="Script" uid="uid://dxbtxfey56sl" path="res://scripts/objetos/figura.gd" id="6_f"]
 [ext_resource type="Script" uid="uid://gmwfpsq3wbwq" path="res://scripts/objetos/puerta.gd" id="7_d"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/cargador.tscn" id="8_pat"]
-[ext_resource type="Script" uid="uid://dlbvixiuhxv8l" path="res://scripts/objetos/altar.gd" id="9_a"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/altar_piedra.tscn" id="9_a"]
 [ext_resource type="Texture2D" uid="uid://d221rbles5oam" path="res://resources/personajes/obrero.png" id="20_tx"]
 [ext_resource type="Texture2D" uid="uid://rqpml2hkhi7h" path="res://resources/Export/Nivel2-3/escaleras.png" id="22_tx"]
-[ext_resource type="Texture2D" uid="uid://do1lofx041pul" path="res://resources/item.png" id="23_tx"]
+[ext_resource type="Texture2D" path="res://resources/derivados/piedra_cantera.png" id="23_tx"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/vigia.tscn" id="24_esp"]
 [ext_resource type="SpriteFrames" uid="uid://br6dd670hd2n3" path="res://resources/animaciones/capataz.tres" id="25_cap"]
-[ext_resource type="Texture2D" path="res://resources/arte/vela.png" id="26_vela"]
-[ext_resource type="Texture2D" path="res://resources/arte/calaveras.png" id="27_calaveras"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/velas encendidas.png" id="26_vela"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/pila de calaveras.png" id="27_calaveras"]
 [ext_resource type="SpriteFrames" uid="uid://cii0fup2jaeeq" path="res://resources/animaciones/cargador_latigo.tres" id="28_latigo"]
+
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/calavera.amarilla.png" id="29_calavera"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/pala.png" id="30_pala"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/cruzmadera.png" id="31_cruz"]
+[ext_resource type="Texture2D" path="res://resources/Export/Nivel2-3/silladiablo.png" id="32_silla"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u6kcw"]
 texture = ExtResource("2_x1m66")
@@ -670,12 +675,9 @@ id = "obrero"
 radio = 20.0
 lineas = PackedStringArray()
 
-[node name="Altar1" type="Area2D" parent="." unique_id=545214838]
+[node name="Altar1" parent="." unique_id=545214838 instance=ExtResource("9_a")]
 position = Vector2(360.4028, 47.30597)
-script = ExtResource("9_a")
 id = "altar1"
-radio = 18.0
-lineas = PackedStringArray()
 
 [node name="Escalera" type="Area2D" parent="." unique_id=173240603]
 position = Vector2(571.0165, 313.89246)
@@ -860,3 +862,19 @@ flip_h = true
 [node name="Calaveras7" type="Sprite2D" parent="Restos" unique_id=290438898]
 position = Vector2(530, 603)
 texture = ExtResource("27_calaveras")
+
+[node name="CalaveraSuelta" type="Sprite2D" parent="Restos"]
+position = Vector2(393, 82)
+texture = ExtResource("29_calavera")
+
+[node name="Cruz" type="Sprite2D" parent="Restos"]
+position = Vector2(83, 221)
+texture = ExtResource("31_cruz")
+
+[node name="Pala" type="Sprite2D" parent="."]
+position = Vector2(82, 184)
+texture = ExtResource("30_pala")
+
+[node name="SillaDelDiablo" type="Sprite2D" parent="."]
+position = Vector2(541, 576)
+texture = ExtResource("32_silla")

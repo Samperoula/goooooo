@@ -1,25 +1,25 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://8poj6yan54sr"]
 
-[ext_resource type="Texture2D" uid="uid://dkiig5fixkq5r" path="res://resources/Export/Personajes/Fraile.idle.alt.png" id="1_arte"]
+[ext_resource type="Texture2D" path="res://resources/derivados/fraile_contorno.png" id="1_arte"]
 
 [sub_resource type="AtlasTexture" id="caminar_0"]
 atlas = ExtResource("1_arte")
-region = Rect2(0, 0, 18, 22)
+region = Rect2(0, 0, 20, 24)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="caminar_1"]
 atlas = ExtResource("1_arte")
-region = Rect2(18, 0, 18, 22)
+region = Rect2(20, 0, 20, 24)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="idle_0"]
 atlas = ExtResource("1_arte")
-region = Rect2(0, 0, 18, 22)
+region = Rect2(0, 0, 20, 24)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="idle_1"]
 atlas = ExtResource("1_arte")
-region = Rect2(18, 0, 18, 22)
+region = Rect2(20, 0, 20, 24)
 filter_clip = true
 
 [resource]

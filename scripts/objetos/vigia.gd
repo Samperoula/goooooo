@@ -24,7 +24,6 @@ var _destino := 1
 var _espera := 0.0
 var _enfriamiento := 0.0
 var _cono := PackedVector2Array()
-const DIABLO_MAPA := preload("res://resources/animaciones/diablo_mapa.tres")
 @onready var animacion: AnimatedSprite2D = $Animacion
 var _flotacion := 0.0
 
@@ -35,9 +34,6 @@ func _ready() -> void:
 	_inicio = position
 	if puntos.size() > 1:
 		mirando = (puntos[1] - puntos[0]).normalized()
-	if estilo == "diablo":
-		animacion.sprite_frames = DIABLO_MAPA
-		animacion.position.y = -22.0
 	animacion.orientar(Vector2.ZERO)
 	# El cono y el fantasma brillan aunque el nivel esté oscuro
 	var m := CanvasItemMaterial.new()

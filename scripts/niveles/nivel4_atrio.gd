@@ -4,104 +4,20 @@ extends "res://scripts/nivel.gd"
 ##          Hay que acercarse al hueco sin ser visto y sacar la piedra falsa.
 ##          Oferta 3: "Dime dónde está la piedra" (aceptar = Condenación).
 ## Parte B: combate por turnos durante seis campanadas.
-##
-## MAPA: '#' pared · 'o' columna · P inicio · L altar · H hueco · D diablo (inicio de ruta)
+## El mapa y sus encuentros se editan en nivel4_atrio.tscn.
 
-const MAPA := [
-	"########################################",
-	"########################################",
-	"########################################",
-	"#x....................................x#",
-	"#..o...o...o...o...o...o...o...o...o...#",
-	"#.............D........................#",
-	"#......................................#",
-	"#..o...o...o...o...o...o...o...o...o...#",
-	"#..................H...................#",
-	"#......................................#",
-	"#..o...o...o...o...o...o...o...o...o...#",
-	"#......................................#",
-	"#......................................#",
-	"#..o...o...o...o...o...o...o...o...o...#",
-	"#......................................#",
-	"#...............v.L.P.v................#",
-	"########################################",
-]
-
-const RUTA_DIABLO := [Vector2(0, 0), Vector2(10, 0), Vector2(10, 7), Vector2(0, 7)]
 const DANO_MIRADA := 40
 
-var diablo: Node2D
-var hueco: Node2D
-var piedra_falsa: Sprite2D
+@onready var diablo: Node2D = $Diablo
+@onready var hueco: Area2D = $Hueco
+@onready var piedra_falsa: Sprite2D = $Hueco/PiedraFalsa
 
 
 func iniciar() -> void:
-	var m := construir_mapa(PackedStringArray(MAPA), Color(0.4, 0.36, 0.33), Color(0.5, 0.46, 0.42), Color(0.62, 0.58, 0.52), {
-		"arriba": preload("res://resources/arte/atrio_pared_arriba.png"),
-		"frente": preload("res://resources/arte/atrio_pared.png"),
-		"piso": preload("res://resources/arte/atrio_piso.png"),
-		"columna": preload("res://resources/arte/columna.png"),
-	})
-	for p in m.get("v", []):
-		decorar("vela", p)
-	for p in m.get("x", []):
-		decorar("cruz", p)
-	if not volviendo_de_batalla and Estado.checkpoint.escena != Juego.escena_actual:
-		jugador.global_position = m["P"][0]
-		jugador.camara.reset_smoothing()
-	if has_node("Inicio") == false:
-		var ini := Marker2D.new()
-		ini.name = "Inicio"
-		ini.position = m["P"][0]
-		add_child(ini)
-
-	var fachada := Sprite2D.new()
-	fachada.texture = preload("res://resources/arte/fachada.png")
-	fachada.centered = false
-	fachada.z_index = 2
-	add_child(fachada)
-
-	var altar := preload("res://scripts/objetos/altar.gd").new()
-	altar.id = "altar3"
-	altar.radio = 18
-	altar.position = m["L"][0]
-	add_child(altar)
-
-	# Hueco con la piedra falsa
-	hueco = preload("res://scripts/objetos/interactuable.gd").new()
-	hueco.position = m["H"][0]
-	hueco.radio = 16
-	var agujero := Polygon2D.new()
-	agujero.polygon = PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
-	agujero.color = Color(0.08, 0.06, 0.05)
-	hueco.add_child(agujero)
-	piedra_falsa = crear_item()
-	piedra_falsa.modulate = Color(0.85, 0.56, 0.53)
-	hueco.pista = "Sacar piedra"
-	piedra_falsa.visible = false
-	hueco.add_child(piedra_falsa)
-	hueco.activo = false
 	hueco.interactuado.connect(_on_hueco)
-	add_child(hueco)
-
-	# El diablo y su mirada
-	diablo = preload("res://escenas/objetos/vigia.tscn").instantiate()
-	diablo.estilo = "diablo"
-	diablo.position = m["D"][0]
-	var ruta := PackedVector2Array()
-	for p in RUTA_DIABLO:
-		ruta.append(p * TAM)
-	diablo.puntos = ruta
-	diablo.alcance = 92
-	diablo.angulo = 70
-	diablo.velocidad = 34
-	diablo.pausa = 0.8
-	diablo.color_cono = Color(1, 0.1, 0.05, 0.22)
 	diablo.detectado.connect(_on_visto)
-	add_child(diablo)
-
 	if Estado.flag("piedra_falsa_colocada"):
-		piedra_falsa.visible = true
+		piedra_falsa.show()
 		hueco.activo = true
 	else:
 		_entrada()
@@ -121,9 +37,10 @@ func _entrada() -> void:
 	Sonido.tocar("trueno")
 	await Juego.fade.destello(Color(0.8, 0.1, 0.05), 2)
 	piedra_falsa.visible = true
-	piedra_falsa.scale = Vector2(0.1, 0.1)
+	var escala := piedra_falsa.scale
+	piedra_falsa.scale = escala * 0.1
 	var t := create_tween()
-	t.tween_property(piedra_falsa, "scale", Vector2.ONE, 0.5)
+	t.tween_property(piedra_falsa, "scale", escala, 0.5)
 	await t.finished
 	await Juego.decir([
 		["Diablo", "No importa. Traje otra. Cuando salga el sol, la obra estará completa."],
@@ -160,7 +77,7 @@ func _on_hueco(_id: String) -> void:
 	diablo.congelado = true
 	Sonido.tocar("piedra")
 	var t := create_tween()
-	t.tween_property(piedra_falsa, "position", Vector2(0, 20), 0.4)
+	t.tween_property(piedra_falsa, "position", piedra_falsa.position + Vector2(0, 20), 0.4)
 	t.parallel().tween_property(piedra_falsa, "modulate:a", 0.0, 0.4)
 	await t.finished
 	piedra_falsa.visible = false

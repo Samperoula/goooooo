@@ -5,8 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://br16k077w2e6d" path="res://escenas/player.tscn" id="3_p"]
 [ext_resource type="Texture2D" uid="uid://cxgf74blcjrs6" path="res://resources/Export/Nivel1/tortuga.final.pixel.png" id="3_wyw6d"]
 [ext_resource type="Script" uid="uid://cu8fan67spiy1" path="res://scripts/objetos/interactuable.gd" id="4_i"]
-[ext_resource type="Script" uid="uid://dxbtxfey56sl" path="res://scripts/objetos/figura.gd" id="5_f"]
-[ext_resource type="Texture2D" uid="uid://c0yrn7sr55p3f" path="res://resources/personajes/elegante.png" id="7_d"]
+[ext_resource type="SpriteFrames" path="res://resources/animaciones/diablo_mapa.tres" id="7_d"]
 [ext_resource type="Texture2D" uid="uid://biylxfggsn1so" path="res://resources/letter.png" id="8_c"]
 [ext_resource type="Texture2D" uid="uid://do1lofx041pul" path="res://resources/item.png" id="9_i"]
 
@@ -308,10 +307,12 @@ pista = "Hablar"
 dialogo_archivo = "res://dialogos/fraile.json"
 lineas = PackedStringArray()
 
-[node name="HombreElegante" type="Node2D" parent="." unique_id=1030980921]
+[node name="HombreElegante" type="AnimatedSprite2D" parent="." unique_id=1030980921]
 position = Vector2(109, 109)
-script = ExtResource("5_f")
-textura = ExtResource("7_d")
+offset = Vector2(0, -22.5)
+sprite_frames = ExtResource("7_d")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="Mesa" type="Area2D" parent="." unique_id=703819725]
 position = Vector2(83, 143)

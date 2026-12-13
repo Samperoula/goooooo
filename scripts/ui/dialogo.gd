@@ -8,9 +8,9 @@ const PERFILES := {
 	"Cantuña": preload("res://resources/Export/Ui/dialogo/Cantuña perfil.png"),
 	"Fraile": preload("res://resources/Export/Ui/dialogo/Fraile perfil.png"),
 	"Diablo": preload("res://resources/Export/Ui/dialogo/Diablo perfil.png"),
+	"Hombre elegante": preload("res://resources/Export/Ui/dialogo/Diablo perfil.png"),
 }
 const CARAS := {
-	"Hombre elegante": preload("res://resources/personajes/elegante.png"),
 	"Obrero": preload("res://resources/personajes/obrero.png"),
 	"Capataz": preload("res://resources/derivados/capataz.png"),
 	"Alma en pena": preload("res://resources/personajes/alma.png"),
@@ -25,6 +25,7 @@ const CARAS := {
 @onready var cara: TextureRect = $Panel/Perfil/Cara
 @onready var nombre: Label = $Panel/Perfil/Nombre
 @onready var margen: MarginContainer = $Panel/Margen
+@onready var marco: TextureRect = $Panel/Marco
 @onready var texto: Label = $Panel/Margen/Contenido/Texto
 @onready var indicador: Label = $Panel/Margen/Contenido/Indicador
 @onready var opciones_panel: PanelContainer = $Panel/Opciones
@@ -112,7 +113,7 @@ func _escribir(quien: String, contenido: String) -> void:
 		cara.size = region * escala
 		cara.position = Vector2(64, 54) - (cara.size * 0.5).floor()
 
-	margen.offset_left = perfil.offset_right if perfil.visible else margen.offset_top
+	margen.offset_left = perfil.offset_right if perfil.visible else marco.size.x - margen.offset_right
 	texto.text = ""
 	await get_tree().process_frame
 	var paginas := _paginar(contenido)

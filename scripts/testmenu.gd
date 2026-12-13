@@ -8,6 +8,7 @@ extends Control
 @onready var texto: Label = prologo.get_node("Texto")
 @onready var boton: TextureButton = $tv_button
 @onready var estatica: AudioStreamPlayer = $Estatica
+@onready var _estatica_reposo: float = tubo.get_shader_parameter("estatica")
 
 var encendida := false
 var iniciada := false
@@ -63,6 +64,7 @@ func _iniciar_partida() -> void:
 	prologo.show()
 	texto.modulate.a = 0.0
 	_apertura(0.0)
+	var ruido_prologo := maxf(0.035, _estatica_reposo)
 	tubo.set_shader_parameter("estatica", 1.0)
 	Sonido.tocar("encendido")
 	estatica.volume_db = -12.0
@@ -72,7 +74,7 @@ func _iniciar_partida() -> void:
 	encendido.tween_method(_apertura, 0.0, 0.27, 0.16)
 	encendido.tween_method(_apertura, 0.27, 1.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	encendido.tween_interval(1.9)
-	encendido.tween_method(_ruido, 1.0, 0.035, 0.47)
+	encendido.tween_method(_ruido, 1.0, ruido_prologo, 0.47)
 	encendido.parallel().tween_property(estatica, "volume_db", -48.0, 0.47)
 	await encendido.finished
 	estatica.stop()
@@ -81,9 +83,9 @@ func _iniciar_partida() -> void:
 	relato.tween_property(texto, "modulate:a", 1.0, 0.55)
 	relato.tween_interval(4.2)
 	relato.tween_property(texto, "modulate:a", 0.0, 0.85)
-	relato.parallel().tween_method(_ruido, 0.035, 0.0, 0.85)
+	relato.parallel().tween_method(_ruido, ruido_prologo, _estatica_reposo, 0.85)
 	await relato.finished
-	tubo.set_shader_parameter("estatica", 0.0)
+	tubo.set_shader_parameter("estatica", _estatica_reposo)
 	await Juego.fade.oscurecer(0.18)
 	prologo.hide()
 	Juego.en_cinematica = false
