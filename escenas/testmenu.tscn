@@ -248,6 +248,7 @@ allow_lesser = false
 sensibilidad = 0.2
 
 [node name="Rotulo" parent="Volumen" index="2"]
+visible = false
 layout_mode = 0
 text = "Volumen"
 
@@ -339,6 +340,7 @@ allow_lesser = false
 sensibilidad = 0.2
 
 [node name="Rotulo" parent="Brillo" index="2"]
+visible = false
 layout_mode = 0
 text = "Brillo"
 
