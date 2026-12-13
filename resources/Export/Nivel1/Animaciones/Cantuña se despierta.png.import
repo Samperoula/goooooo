@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs7axjcyks85u"
-path="res://.godot/imported/Efecto tv 1.png-589d87187da40f7772af17ebd824d55a.ctex"
+uid="uid://n13ex27h47n1"
+path="res://.godot/imported/Cantuña se despierta.png-555404935c806fea59a28cdb65c9f7ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/Efecto tv 1.png"
-dest_files=["res://.godot/imported/Efecto tv 1.png-589d87187da40f7772af17ebd824d55a.ctex"]
+source_file="res://resources/Export/Nivel1/Animaciones/Cantuña se despierta.png"
+dest_files=["res://.godot/imported/Cantuña se despierta.png-555404935c806fea59a28cdb65c9f7ec.ctex"]
 
 [params]
 

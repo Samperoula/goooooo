@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br4ijnoxhxr7l"
-path="res://.godot/imported/tilefloor.png-408247b2dd1a0f303cf268cc9aafa4db.ctex"
+uid="uid://oslhmkrpxvjv"
+path="res://.godot/imported/Cantuña se pone la gorra.png-e59dd507084f9c74911e2a35ebbb0250.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/tilefloor.png"
-dest_files=["res://.godot/imported/tilefloor.png-408247b2dd1a0f303cf268cc9aafa4db.ctex"]
+source_file="res://resources/Export/Nivel1/Animaciones/Cantuña se pone la gorra.png"
+dest_files=["res://.godot/imported/Cantuña se pone la gorra.png-e59dd507084f9c74911e2a35ebbb0250.ctex"]
 
 [params]
 

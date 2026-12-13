@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc0jfoyijcjd0"
-path="res://.godot/imported/mainscreen.png-a906c87da500b631161090229013ae38.ctex"
+uid="uid://c2h3ie4ggirq2"
+path="res://.godot/imported/Canuña sale de la cama.png-a17ba1a66f6e0bdeb1513182acfc6bdc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/mainscreen.png"
-dest_files=["res://.godot/imported/mainscreen.png-a906c87da500b631161090229013ae38.ctex"]
+source_file="res://resources/Export/Nivel1/Animaciones/Canuña sale de la cama.png"
+dest_files=["res://.godot/imported/Canuña sale de la cama.png-a17ba1a66f6e0bdeb1513182acfc6bdc.ctex"]
 
 [params]
 
