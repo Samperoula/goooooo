@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6onr5nvl2drd"
-path="res://.godot/imported/vela.png-6abce48b17ce3256193dcb806feea20d.ctex"
+uid="uid://28b6n4o86qp"
+path="res://.godot/imported/calavera.png-1c90d434fa9699a69410fb7343b4628c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/arte/vela.png"
-dest_files=["res://.godot/imported/vela.png-6abce48b17ce3256193dcb806feea20d.ctex"]
+source_file="res://resources/Export/Nivel2-3/calavera.png"
+dest_files=["res://.godot/imported/calavera.png-1c90d434fa9699a69410fb7343b4628c.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://d1dc0ldlyhdew"]
 
-[ext_resource type="Texture2D" path="res://resources/Export/Nivel1/Animaciones/Canuña sale de la cama.png" id="1_arte"]
+[ext_resource type="Texture2D" uid="uid://c2h3ie4ggirq2" path="res://resources/Export/Nivel1/Animaciones/Canuña sale de la cama.png" id="1_arte"]
 
 [sub_resource type="AtlasTexture" id="salir_0"]
 atlas = ExtResource("1_arte")
@@ -63,4 +63,45 @@ region = Rect2(704, 0, 64, 64)
 filter_clip = true
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("salir_0")}, {"duration": 1.0, "texture": SubResource("salir_1")}, {"duration": 1.0, "texture": SubResource("salir_2")}, {"duration": 1.0, "texture": SubResource("salir_3")}, {"duration": 1.0, "texture": SubResource("salir_4")}, {"duration": 1.0, "texture": SubResource("salir_5")}, {"duration": 1.0, "texture": SubResource("salir_6")}, {"duration": 1.0, "texture": SubResource("salir_7")}, {"duration": 1.0, "texture": SubResource("salir_8")}, {"duration": 1.0, "texture": SubResource("salir_9")}, {"duration": 1.0, "texture": SubResource("salir_10")}, {"duration": 1.0, "texture": SubResource("salir_11")}], "loop": false, "name": &"salir", "speed": 12.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("salir_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("salir_11")
+}],
+"loop": 0,
+"name": &"salir",
+"speed": 12.0
+}]

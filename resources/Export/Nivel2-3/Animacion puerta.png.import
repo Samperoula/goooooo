@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dukb2kugxguo1"
-path="res://.godot/imported/calaveras.png-3c1902d9e0bdfd14500b9b62b32bcf57.ctex"
+uid="uid://dy0xubstfuy52"
+path="res://.godot/imported/Animacion puerta.png-e82302a5f8b70c11cbc33302b33e8fbd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/arte/calaveras.png"
-dest_files=["res://.godot/imported/calaveras.png-3c1902d9e0bdfd14500b9b62b32bcf57.ctex"]
+source_file="res://resources/Export/Nivel2-3/Animacion puerta.png"
+dest_files=["res://.godot/imported/Animacion puerta.png-e82302a5f8b70c11cbc33302b33e8fbd.ctex"]
 
 [params]
 
